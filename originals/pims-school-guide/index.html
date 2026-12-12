@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIMS 학교 담당자 안내</title>
+<meta name="description" content="합격자통합관리시스템(PIMS) 학교 담당자 안내. 기본데이터 업로드, 발표·등록·환불 설정, 마감과 충원, 충원(녹취) 시스템, 되돌릴 수 없는 작업, 자주 묻는 질문을 업무 순서대로 정리했어요.">
+<style>
+/* 방향: Adobe Creative Cloud 한국어 페이지 구조(분석: insane-design/adobe-cc-kr/design.md)
+   - 80px 연회색 머리, 스크롤하면 떠 있는 둥근 막대
+   - 메가 메뉴: 연회색 판 + 흰 카드(16px), 뒤는 어둡게 흐림
+   - 구간은 선 없이 배경 톤(흰색, #f8f8f8, #3b3b3b)으로 나눔
+   - 카드는 테두리, 그림자 없이 16px 모서리
+   - 검은 하단 고정 도움 띠, 푸터 앞에서 멈춤
+   주 버튼 #3B63FB, 링크 #274DEA, 위험 #B42318, 글꼴 Pretendard(폴더 안 fonts). 접근성(WCAG 2.2 AA) 우선. */
+@font-face{font-family:'Pretendard';src:url('fonts/PretendardVariable.woff2') format('woff2-variations'),url('fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+:root{
+  --ink:#2c2c2c;--black:#000;--sub:#474747;--muted:#595959;
+  --line:#e3e3e3;--hair:rgba(0,0,0,.08);--band:#f8f8f8;--panel:#f2f2f2;--white:#fff;
+  --dark:#3b3b3b;--tab-on:#292929;--bar:#111;
+  --blue:#274DEA;--blue-d:#1a3bc0;--blue-bg:#eef2ff;--cta:#3B63FB;--cta-d:#2a4fe0;
+  --danger:#b42318;--danger-d:#8a1c12;--danger-bg:#fdf1f0;--danger-line:#f1c4bf;
+  --r:16px;--r-s:8px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --font:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;
+  --wrap:1200px;--read:780px;--head:80px;
+  --edge:max(16px, calc((100vw - min(83.4vw, 1920px)) / 2));
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--head) + 16px);scroll-padding-bottom:96px;-webkit-text-size-adjust:100%;scrollbar-color:#a8a8a8 var(--band)}
+body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.65 var(--font);word-break:keep-all;overflow-wrap:break-word}
+body.lock{overflow:hidden}
+::selection{background:#d5deff;color:var(--ink)}
+img,video{max-width:100%;display:block}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--blue-d);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1:focus,h2:focus,h3:focus,main:focus{outline:none}
+input,button{font:inherit;color:inherit}
+input[type=checkbox]{accent-color:var(--blue)}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em;text-wrap:balance;color:inherit}
+p{margin:0}
+code,.var{font-family:ui-monospace,'Consolas',monospace;font-size:.86em;background:var(--band);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap;color:var(--ink)}
+.wrap{width:calc(83.4% + 64px);max-width:1984px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--bar);color:#fff;padding:12px 18px;border-radius:var(--r-s);font-weight:600;text-decoration:none}
+.skip:focus,.skip:hover{top:12px;color:#fff}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:60;height:var(--head)}
+.bar{height:var(--head);padding:8px 0;background:var(--band);transition:margin .2s var(--ease),height .2s var(--ease),border-radius .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.top.is-float:not(.is-menu) .bar{margin:8px 8px 0;height:64px;padding:8px 0;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
+.bar>.wrap{height:100%;display:flex;align-items:center;gap:28px}
+.brand{display:flex;flex-direction:column;justify-content:center;min-height:44px;line-height:1.2;text-decoration:none;color:var(--black);flex:none}
+.brand b{font-size:17px;font-weight:700}
+.brand span{font-size:13px;color:var(--muted)}
+.brand:hover{color:var(--black)}
+.mnav{margin-left:auto}
+.mnav>ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:2px}
+.mn-link,.mn-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-s);background:none;color:var(--black);font:700 15px/1 var(--font);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .12s var(--ease),color .12s var(--ease)}
+.mn-btn svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.mn-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.mn-link.is-danger{color:var(--danger)}
+.mn-link[aria-current=page],.mn-btn.is-current{box-shadow:inset 0 -3px 0 var(--blue);border-radius:0;color:var(--blue-d)}
+.mn-link.is-danger[aria-current=page]{box-shadow:inset 0 -3px 0 var(--danger);color:var(--danger-d)}
+@media (hover:hover) and (pointer:fine){.mn-link:hover,.mn-btn:hover{background:rgba(0,0,0,.05);color:var(--black)}.mn-link.is-danger:hover{color:var(--danger-d)}}
+.menu-btn{display:none;margin-left:auto;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px var(--black);background:#fff;color:var(--black);font-weight:700;font-size:15px;cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+
+/* 메가 메뉴 */
+.mm{display:none;position:absolute;left:0;right:0;top:var(--head);background:var(--panel);border-top:1px solid var(--hair);border-radius:0 0 18px 18px;padding:24px 0 32px;box-shadow:0 16px 32px rgba(0,0,0,.12)}
+.mm.is-open{display:block;animation:mmIn .22s var(--ease)}
+@keyframes mmIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mm-card{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:var(--r);padding:24px}
+.mm-card h2{font-size:22px;line-height:1.35}
+.mm-card>p{font-size:15px;line-height:1.6;color:var(--muted)}
+.mm-card ul{list-style:none;margin:4px 0 8px;padding:0}
+.mm-card li a{display:flex;align-items:center;min-height:36px;color:var(--black);text-decoration:none;font-size:15px;line-height:1.4}
+.mm-card li a:hover{text-decoration:underline;color:var(--black)}
+.mm-card li a .ext{font-size:12px;color:var(--muted);margin-left:6px}
+.mm-card .tips{list-style:none;margin:4px 0 8px;padding:0;font-size:15px;line-height:1.6;color:var(--sub)}
+.mm-card .tips li+li{margin-top:8px}
+.mm-card .btn{margin-top:auto;align-self:flex-start}
+.backdrop{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:opacity .2s var(--ease),visibility .2s}
+.backdrop.is-on{opacity:1;visibility:visible}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--cta);color:#fff;font:700 18px/1.2 var(--font);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .12s var(--ease),transform .12s var(--ease),box-shadow .12s var(--ease)}
+.btn:hover{color:#fff;background:var(--blue-d);text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.small{min-height:44px;padding:0 18px;font-size:15px}
+.btn.o{background:transparent;color:var(--black);box-shadow:inset 0 0 0 1px var(--black)}
+.btn.o:hover{background:rgba(0,0,0,.05);color:var(--black)}
+.btn.light{background:#fff;color:var(--black)}
+.btn.light:hover{background:#e9e9e9;color:var(--black)}
+.btn.o-light{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.btn.o-light:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* 페이지 */
+main{display:block}
+.page{display:none}
+.page.is-on{display:block;animation:pageIn .18s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{padding:48px 0 8px}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:12px}
+.crumb a{color:var(--muted)}
+.page-head h1{font-size:40px;line-height:1.3}
+.page-head .lead{margin-top:14px;font-size:20px;line-height:1.6;color:var(--sub);max-width:var(--read)}
+.onpage{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.onpage span{font-size:14px;color:var(--muted);align-self:center;margin-right:4px}
+.onpage a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--band);color:var(--ink);font-size:15px;text-decoration:none;transition:background-color .12s var(--ease)}
+.onpage a:hover{background:#ececec;color:var(--black)}
+.body{max-width:var(--read);padding-bottom:24px}
+.sec{padding-top:56px}
+.sec>h2{font-size:30px;line-height:1.35;margin-bottom:16px}
+.sec h3{font-size:22px;line-height:1.45;margin:36px 0 12px}
+.sec p+p{margin-top:12px}
+ul.list{margin:12px 0 0;padding-left:1.2em}
+ul.list li{padding-left:.2em}
+ul.list li::marker{content:"- ";color:var(--muted)}
+ul.list li+li{margin-top:8px}
+.path{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 16px;padding:8px 14px;border-radius:var(--r-s);background:var(--band);font-size:15px;color:var(--sub)}
+.path b{color:var(--black);font-weight:600}
+.source{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.source b{font-weight:600;color:var(--black)}
+.source a{display:inline-flex;align-items:center;min-height:44px}
+
+/* 오른쪽 목차 */
+.toc{display:none}
+.toc h2{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0;margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.toc a{display:block;padding:8px 0 8px 16px;margin-left:-2px;border-left:2px solid transparent;color:var(--sub);text-decoration:none;font-size:15px;line-height:1.5;transition:color .15s var(--ease),border-color .15s var(--ease)}
+.toc a:hover{color:var(--black)}
+.toc a[aria-current=true]{color:var(--blue-d);border-left-color:var(--blue);font-weight:600}
+.toc .toc-help{margin-top:28px;padding:20px;border-radius:var(--r);background:var(--band);font-size:15px;line-height:1.6;color:var(--sub)}
+.toc .toc-help b{display:block;color:var(--black);margin-bottom:4px}
+.toc li[hidden]{display:none}
+@media (min-width:1181px){
+  .cols{display:grid;grid-template-columns:minmax(0,var(--read)) minmax(0,1fr);gap:72px;align-items:start}
+  .toc{display:block;position:sticky;top:calc(var(--head) + 8px);padding-top:56px;max-height:calc(100vh - var(--head) - 96px);overflow-y:auto}
+  .has-toc .page-head .onpage{display:none}
+}
+
+/* 단계 */
+ol.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
+ol.steps>li{position:relative;padding:0 0 24px 56px;counter-increment:s}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+ol.steps>li::after{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+ol.steps>li>b:first-child{display:block;font-size:19px;line-height:1.5;padding-top:3px;color:var(--black)}
+ol.steps .em{color:var(--danger);font-weight:600}
+
+/* 알림 */
+.note,.warn{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;margin:20px 0;padding:20px 22px;border-radius:var(--r)}
+.note{background:var(--blue-bg)}
+.warn{background:var(--danger-bg);box-shadow:inset 0 0 0 1px var(--danger-line)}
+.note svg,.warn svg{width:24px;height:24px;margin-top:3px}
+.note svg{color:var(--blue)}
+.warn svg{color:var(--danger)}
+.note b,.warn b{display:block;font-size:18px;line-height:1.5;color:var(--black)}
+.warn b{color:var(--danger-d)}
+.warn .tag{display:inline-block;margin-right:8px;padding:0 8px;border-radius:6px;background:var(--danger);color:#fff;font-size:13px;line-height:24px;vertical-align:2px}
+.note p,.warn p{grid-column:2;font-size:16px;line-height:1.7;color:var(--sub)}
+.warn p{color:#5b2a24}
+
+/* 표 */
+.table{margin:16px 0;overflow-x:auto;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
+caption{text-align:left;padding:14px 16px 0;font-weight:600;font-size:15px;color:var(--sub)}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--band);font-weight:700;font-size:15px;white-space:nowrap;color:var(--black)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{font-weight:600;color:var(--black)}
+td.c,th.c{text-align:center;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:0 8px;border-radius:6px;font-size:13px;line-height:24px;font-weight:600;white-space:nowrap;vertical-align:2px}
+.badge.red{background:var(--danger);color:#fff}
+.badge.blue{background:var(--blue-bg);color:var(--blue-d)}
+
+/* 체크리스트 */
+.check{list-style:none;margin:16px 0 0;padding:0;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.check li+li{border-top:1px solid var(--line)}
+.check label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:start;padding:14px 18px;min-height:52px;cursor:pointer;transition:background-color .12s var(--ease);font-size:17px}
+.check label:hover{background:var(--band)}
+.check input{width:22px;height:22px;margin:4px 0 0}
+.check input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:#9a9a9a}
+.check-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:15px;color:var(--muted)}
+.linkbtn{border:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 4px;font-size:15px}
+
+/* 전환 탭 */
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:10px;background:var(--band);box-shadow:inset 0 0 0 1px var(--line);margin:8px 0 4px}
+.seg button{min-height:44px;padding:0 20px;border-radius:8px;border:0;background:transparent;color:var(--tab-on);font-weight:700;font-size:15px;cursor:pointer;transition:background-color .12s var(--ease),color .12s var(--ease)}
+.seg button[aria-selected=true]{background:var(--tab-on);color:#fff}
+.seg button:not([aria-selected=true]):hover{background:#ececec}
+.tabpanel{padding-top:8px}
+.tabpanel[hidden]{display:none}
+
+/* 펼치기 */
+details{border-bottom:1px solid var(--line)}
+details>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:16px;align-items:center;min-height:60px;padding:14px 4px;cursor:pointer;font-weight:600;font-size:18px;line-height:1.55;color:var(--black)}
+details>summary::-webkit-details-marker{display:none}
+details>summary svg{width:20px;height:20px;color:var(--muted);transition:transform .2s var(--ease)}
+details[open]>summary svg{transform:rotate(180deg)}
+details>summary:hover{color:var(--blue-d)}
+details .ans{padding:0 4px 20px;color:var(--sub);font-size:17px;line-height:1.75}
+details .ans p+p{margin-top:8px}
+.qgroup h3{margin:40px 0 4px;font-size:20px}
+.qgroup[hidden],details[hidden],tr[hidden]{display:none}
+
+/* 처음 화면 */
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:600px}
+.hh-copy{display:flex;flex-direction:column;justify-content:center;padding:64px 56px 64px var(--edge)}
+.hh-copy h1{font-size:44px;line-height:1.25}
+.hh-copy .lead{margin-top:18px;font-size:20px;line-height:1.6;color:var(--sub)}
+.search{margin-top:32px;display:flex;gap:10px}
+.search label{flex:1;display:block}
+.search input{width:100%;height:56px;padding:0 18px;border-radius:12px;border:2px solid var(--blue);background:#fff;font-size:17px}
+.search input::placeholder,.finder input::placeholder{color:var(--muted)}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.hh-actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:15px;color:var(--muted)}
+.hh-visual{background:var(--blue-bg);display:flex;flex-direction:column;justify-content:center;padding:56px var(--edge) 56px 56px}
+.season h2{font-size:20px;color:var(--sub);font-weight:600;margin-bottom:20px}
+.season ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end}
+.season li{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;border-radius:14px 14px 6px 6px;padding:16px 14px;color:var(--ink);line-height:1.4}
+.season li b{font-size:18px}
+.season li span{font-size:15px}
+.season li:nth-child(1){height:130px;background:#e3e9ff}
+.season li:nth-child(2){height:330px;background:#c7d3ff}
+.season li:nth-child(3){height:210px;background:var(--cta);color:#fff}
+.season li:nth-child(4){height:210px;background:#2a4bd1;color:#fff}
+.season li:nth-child(5){height:130px;background:var(--ink);color:#fff}
+.season .loop{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:16px;color:var(--sub)}
+.season .loop svg{width:22px;height:22px;color:var(--blue);flex:none}
+.hsec{padding:88px 0}
+.hsec.band{background:var(--band)}
+.hsec.dark{background:var(--dark);color:#fff}
+.hsec h2.c{text-align:center;font-size:36px;line-height:1.3}
+.hsec p.c{text-align:center;color:var(--sub);margin:12px auto 0;font-size:19px;max-width:720px}
+.hsec.dark p.c{color:#e2e2e2}
+.tasks{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.task{display:flex;flex-direction:column;gap:10px;color:var(--ink);text-decoration:none}
+.task:hover{color:var(--ink)}
+.task .media{aspect-ratio:16/10;border-radius:var(--r);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;margin-bottom:8px;transition:transform .2s var(--ease)}
+.task .media b{font-size:28px;line-height:1.2;color:var(--blue-d)}
+.task .media span{font-size:15px;color:var(--sub);margin-top:4px}
+.task .m1{background:#eef3fb}.task .m2{background:#e3ecf8}.task .m3{background:#d6e3f6}.task .m4{background:#c9daf3}
+.task h3{font-size:22px;line-height:1.4}
+.task p{font-size:16px;line-height:1.6;color:var(--sub)}
+.task .more{margin-top:auto;padding-top:4px;display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:600;color:var(--blue-d);text-decoration:underline;text-underline-offset:4px}
+.task .more svg{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){.task:hover .media{transform:translateY(-3px)}.task:hover .more{text-decoration-thickness:2px}}
+.task:active .media{transform:scale(.98)}
+.five{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.five li{grid-column:span 2;background:#fff;border-radius:var(--r);padding:28px}
+.five li:nth-child(4){grid-column:2 / span 2}
+.five .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:var(--blue-bg);color:var(--blue-d);font-weight:700;font-size:15px;margin-bottom:14px}
+.five b{display:block;font-size:20px;line-height:1.4;margin-bottom:8px;color:var(--black)}
+.five p{color:var(--sub);font-size:16px;line-height:1.7}
+.login-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:48px;align-items:start}
+.login-grid .table{margin:0}
+.login-more{margin:32px auto 0;max-width:var(--read)}
+.dgrid{list-style:none;margin:48px 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dgrid li{background:#2f2f2f;border-radius:var(--r);padding:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dgrid b{display:block;font-size:19px;line-height:1.4;margin-bottom:8px;color:#fff}
+.dgrid li>span{display:block;font-size:16px;line-height:1.6;color:#dcdcdc}
+.dgrid b .badge{display:inline-block;margin-left:8px;vertical-align:2px}
+.center{text-align:center}
+
+/* 이전 다음 */
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:64px 0 56px;max-width:var(--read)}
+.pager a{display:flex;flex-direction:column;gap:2px;padding:20px 24px;border-radius:var(--r);background:var(--band);text-decoration:none;color:var(--ink);min-height:80px;transition:background-color .12s var(--ease)}
+.pager a:hover{background:#efefef;color:var(--black)}
+.pager span{font-size:14px;color:var(--muted)}
+.pager b{font-size:18px;color:var(--black)}
+.pager .next{text-align:right;grid-column:2}
+
+/* 영상 */
+.video{margin:16px 0;border-radius:var(--r);overflow:hidden;background:var(--bar);aspect-ratio:16/9;position:relative}
+.video video{width:100%;height:100%;object-fit:contain}
+.video .ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;color:#e8e8e8;background:var(--dark)}
+.video .ph b{font-size:20px;color:#fff}
+.video.is-missing video{display:none}
+.video.is-missing .ph{display:flex}
+
+/* 질문 찾기 */
+.finder{position:sticky;top:var(--head);z-index:5;background:#fff;padding:16px 0 12px;border-bottom:1px solid var(--line);max-width:var(--read)}
+.finder .row{display:flex;gap:10px;align-items:center}
+.finder label{font-weight:600;font-size:15px;display:block;margin-bottom:6px;color:var(--black)}
+.finder input{flex:1;height:52px;padding:0 16px;border-radius:12px;border:2px solid var(--blue);font-size:17px;background:#fff}
+.finder .status{margin-top:8px;font-size:15px;color:var(--muted);min-height:1.6em}
+.hits{margin:16px 0 0;padding:18px 20px;border-radius:var(--r);background:var(--band)}
+.hits[hidden]{display:none}
+.hits b{font-size:15px;color:var(--black)}
+.hits ul{margin:8px 0 0;padding-left:1.2em}
+.hits li::marker{content:"- "}
+.hits a{display:inline-block;padding:6px 0}
+.empty{margin-top:20px;padding:24px;border-radius:var(--r);background:var(--band);color:var(--sub)}
+.empty[hidden]{display:none}
+#faq .qgroup,#faq .sec{scroll-margin-top:calc(var(--head) + 170px)}
+
+/* 아래 고정 도움 띠 */
+.help{position:sticky;bottom:0;z-index:40;background:var(--bar);color:#fff}
+.help .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.help p{font-size:17px;color:#dcdcdc}
+.help p b{color:#fff;font-size:18px;margin-right:6px}
+.help .acts{display:flex;gap:8px;flex:none}
+.help :focus-visible{outline-color:#fff}
+
+/* 푸터 */
+.foot{background:#fafafa;padding:48px 0 40px;font-size:15px;color:var(--sub)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.fcols details{border:0}
+.fcols summary{min-height:44px;padding:0;font-size:15px;font-weight:600;color:#505050}
+.fcols ul{list-style:none;margin:6px 0 0;padding:0}
+.fcols li a{display:inline-flex;align-items:center;min-height:36px;color:#292929;text-decoration:none;font-size:15px;line-height:1.4}
+.fcols li a:hover{text-decoration:underline;color:var(--black)}
+.fcols li.pg a{font-weight:600}
+.fsrc{padding:28px 0;border-bottom:1px solid var(--line)}
+.fsrc h2{font-size:15px;font-weight:600;color:#505050;margin-bottom:8px}
+.fsrc ul{margin:0;padding-left:1.2em;line-height:1.8}
+.fsrc li::marker{content:"- "}
+.flegal{padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;font-size:14px;color:var(--muted)}
+.flegal .btn{margin-left:auto}
+
+/* 좁은 화면 */
+@media (min-width:901px){.fcols summary{pointer-events:none}.fcols summary svg{display:none}}
+@media (max-width:1180px){
+  .menu-btn{display:inline-flex}
+  .mnav{display:none;position:fixed;left:0;right:0;top:var(--head);bottom:0;margin:0;background:#fff;overflow-y:auto;padding:8px 16px 40px;z-index:61}
+  .mnav.is-open{display:block}
+  .top.is-float .mnav{top:72px}
+  .mnav>ul{flex-direction:column;align-items:stretch;gap:0}
+  .mnav>ul>li{border-bottom:1px solid var(--line)}
+  .mn-link,.mn-btn{width:100%;justify-content:space-between;min-height:60px;font-size:18px;padding:0 8px;border-radius:0}
+  .mn-link[aria-current=page],.mn-btn.is-current{box-shadow:inset 3px 0 0 var(--blue);padding-left:16px}
+  .mn-link.is-danger[aria-current=page]{box-shadow:inset 3px 0 0 var(--danger)}
+  .mm{position:static;border:0;border-radius:var(--r);box-shadow:none;padding:12px;margin:0 0 16px;background:var(--panel)}
+  .mm.is-open{animation:none}
+  .mm .wrap{padding:0}
+  .mm-grid{grid-template-columns:minmax(0,1fr)}
+  .backdrop{display:none}
+  .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .home-hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hh-copy{padding:48px 32px 40px}
+  .hh-visual{padding:40px 32px}
+  .five{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .five li,.five li:nth-child(4){grid-column:auto}
+  .login-grid{grid-template-columns:minmax(0,1fr)}
+  .dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .help p{display:none}
+  .help .wrap{justify-content:center}
+  .fcols{grid-template-columns:minmax(0,1fr);gap:0;border-bottom:0;padding-bottom:0}
+  .fcols details{border-bottom:1px solid var(--line)}
+  .fcols summary{min-height:56px;font-size:16px}
+  .fcols ul{margin:0 0 12px}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .wrap{width:auto;padding:0 16px}
+  .brand span{display:none}
+  .hh-copy{padding:36px 16px 32px}
+  .hh-visual{padding:32px 16px}
+  .hh-copy h1{font-size:32px}
+  .hh-copy .lead,.page-head .lead{font-size:18px}
+  .page-head{padding-top:32px}
+  .page-head h1{font-size:30px}
+  .sec>h2{font-size:25px}
+  .sec h3{font-size:20px}
+  .hsec{padding:56px 0}
+  .hsec h2.c{font-size:28px}
+  .hsec p.c{font-size:17px}
+  .search{flex-direction:column}
+  .search .btn{width:100%}
+  .season li{padding:10px 8px}
+  .season li b{font-size:15px}
+  .season li span{display:none}
+  .season li:nth-child(1),.season li:nth-child(5){height:80px}.season li:nth-child(2){height:190px}.season li:nth-child(3),.season li:nth-child(4){height:125px}
+  .tasks,.five,.dgrid{grid-template-columns:minmax(0,1fr)}
+  .tasks{margin-top:32px}
+  .task .media{aspect-ratio:auto;min-height:120px}
+  .pager{grid-template-columns:minmax(0,1fr)}
+  .pager .next{grid-column:1}
+  .help .btn{padding:0 14px;font-size:14px}
+  ol.steps>li{padding-left:50px}
+  .note,.warn{padding:16px}
+  .seg{display:flex}
+  .seg button{flex:1 1 auto;padding:0 12px}
+  table.stack thead{display:none}
+  table.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.stack tbody tr:last-child{border-bottom:0}
+  table.stack td,table.stack tbody th{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;border:0;padding:5px 16px;text-align:left}
+  table.stack td::before,table.stack tbody th::before{content:attr(data-l);font-weight:600;color:var(--muted);font-size:14px}
+  .finder .row{flex-direction:column;align-items:stretch}
+  #faq .qgroup,#faq .sec{scroll-margin-top:calc(var(--head) + 230px)}
+  .flegal .btn{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  .top,.help,.onpage,.pager,.finder,.hh-actions,.search,.check-foot,.skip,.toc,.backdrop,.fcols,.flegal{display:none!important}
+  body{font-size:11pt}
+  .page{display:block!important;break-before:page;animation:none}
+  .page:first-of-type{break-before:auto}
+  .tabpanel[hidden]{display:block!important}
+  .seg{display:none}
+  details>summary svg{display:none}
+  a{color:var(--ink)}
+  .hsec.band,.hsec.dark,.hh-visual{background:none;color:var(--ink)}
+  .dgrid li{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+  .dgrid b,.dgrid span,.hsec.dark p.c{color:var(--ink)}
+  .video{display:none}
+  .cols{display:block}
+}
+
+/* v4: 3번 페이지 샘플 표, 단계 안 경고 */
+.dz{display:flex;gap:12px;align-items:flex-start;background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:12px;padding:14px 18px;margin:16px 0;font-size:16px;line-height:1.6}
+.dz .tag{flex:none;display:inline-block;padding:0 8px;border-radius:6px;background:var(--danger);color:#fff;font-size:13px;font-weight:700;line-height:24px;margin-top:2px}
+.kind{width:max-content;justify-self:start;align-self:start;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:14px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:1.5}
+.kind.r{background:#e3e9ff;color:#1f3fb8}.kind.c{background:#ffefcc;color:#7a4a00}.kind.o{background:#ededed;color:#3f3f3f}
+.legend{list-style:none;margin:16px 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:16px}
+.legend li{display:flex;align-items:center;gap:8px}
+.sheet{position:relative;overflow-x:auto;padding:6px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin:0 0 8px}
+.sheet:focus-visible{outline-offset:2px}
+.sheet table{border-collapse:collapse;font-size:14px}
+.sheet th{padding:10px 12px;text-align:left;white-space:nowrap;border-right:1px solid #fff;font-weight:700}
+.sheet th.r{background:#e3e9ff;color:#1f3fb8}.sheet th.c{background:#ffefcc;color:#7a4a00}.sheet th.o{background:#ededed;color:#3f3f3f}
+.sheet td{padding:10px 12px;white-space:nowrap;border-right:1px solid #eee;font-family:ui-monospace,Consolas,monospace}
+.sheet-help{font-size:15px;color:var(--muted);margin:0 0 8px}
+.grp{margin-top:28px}
+.grp h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grp td.v{font-family:ui-monospace,Consolas,monospace;font-size:15px;white-space:nowrap}
+.sym{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sym li{background:var(--band);border-radius:var(--r);padding:20px}
+.sym b.k{display:block;font:700 30px/1 ui-monospace,Consolas,monospace;color:#1f3fb8;margin-bottom:10px}
+.sym p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.video .who{position:absolute;right:4%;bottom:6%;width:11%;aspect-ratio:3/4;border:2px dashed rgba(255,255,255,.7);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#fff;line-height:1.3}
+@media (max-width:900px){.sym{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.sheet{overflow:visible}.sheet table{font-size:9pt}.video .who{display:none}}
+
+/* ===== 첫 화면 (사진 속 모니터) ===== */
+.hero{position:relative;margin-top:calc(-1 * var(--head));padding:0 16px 16px;height:clamp(720px,52vw,1040px);overflow:hidden;background:#1b1e23;color:#fff;isolation:isolate}
+.hero .scene{position:absolute;left:0;top:0;width:2400px;height:1351px;transform-origin:0 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 320px),linear-gradient(180deg,transparent 0,#000 120px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 320px),linear-gradient(180deg,transparent 0,#000 120px);mask-composite:intersect}
+.hero .photo{position:absolute;inset:0;width:2400px;height:1351px;max-width:none}
+.hero .ov{position:absolute;left:800px;top:0;width:1040px;height:780px;max-width:none;pointer-events:none}
+.hero .mon{position:absolute;left:0;top:0;width:1000px;height:660px;transform-origin:0 0;background:#08090b;border-radius:12px;filter:blur(.35px);font-size:12px;line-height:1.4;word-break:keep-all}
+.hero .mon::after{content:'';position:absolute;inset:12px 12px 14px;border-radius:3px;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%);z-index:3}
+.hero .mon *{box-sizing:border-box;margin:0}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,23,28,.9) 0%,rgba(20,23,28,.78) 28%,rgba(20,23,28,.32) 46%,rgba(20,23,28,0) 60%),linear-gradient(180deg,rgba(20,23,28,.55) 0%,rgba(20,23,28,0) 18%,rgba(20,23,28,0) 70%,rgba(20,23,28,.7) 100%)}
+.hero .copy{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.hero .copy .wrap>*{max-width:calc(41.7vw - 56px)}
+.hero .eyebrow{font-size:16px;font-weight:700;margin-bottom:14px;color:#e6e9ee;min-height:1.5em}
+.hero h1{font-size:clamp(38px,3.4vw,80px);line-height:1.08;font-weight:900;letter-spacing:-.02em;color:#fff;max-width:13ch}
+.hero h1:focus{outline:none}
+.hero .lead{margin-top:22px;max-width:30em;font-size:clamp(17px,1vw,22px);line-height:1.6;color:#e6e9ee}
+.hero .acts{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hero .swap{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.hero .swap.out{opacity:0;transform:translateY(6px)}
+.hero .tabs{position:absolute;z-index:5;left:0;right:0;bottom:36px}
+.hero .tabs .wrap{display:flex;gap:12px;align-items:flex-end}
+.hero .tl{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:1280px;list-style:none;margin:0;padding:0}
+.hero .tab{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:14px 18px;border-radius:8px;text-decoration:none;color:#fff;background:rgba(30,34,40,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);line-height:1.3;transition:background-color .2s var(--ease)}
+.hero .tab:hover{background:rgba(44,49,57,.85);color:#fff}
+.hero .tab b{font-size:16px}.hero .tab span{font-size:13px;opacity:.9}
+.hero .tab::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;opacity:.7}
+.hero .tab.on{background:#fff;color:#1c2133}
+.hero .tab i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--cta)}
+.hero .play{flex:none;width:44px;height:44px;border-radius:22px;border:0;background:rgba(30,34,40,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hero .play svg{width:16px;height:16px}
+.hero .credit{position:absolute;z-index:4;right:24px;bottom:10px;font-size:12px;color:rgba(255,255,255,.65);margin:0}
+.hero :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--blue)}
+/* 첫 화면 위 머리 막대 */
+.brand .wm{display:block;height:23px;width:auto}
+.top.on-hero:not(.is-menu) .bar{background:transparent;box-shadow:none;margin:0;height:var(--head);border-radius:0}
+.top.on-hero:not(.is-menu) .brand{color:#fff}
+.top.on-hero:not(.is-menu) .menu-btn{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.top.on-hero :focus-visible{outline-color:#fff}
+@media (min-width:1181px){
+  .top.on-hero:not(.is-menu) .mn-link,.top.on-hero:not(.is-menu) .mn-btn{color:#fff}
+  .top.on-hero:not(.is-menu) .mn-link.is-danger{color:#ffc2bb}
+  .top.on-hero:not(.is-menu) .mn-link:hover,.top.on-hero:not(.is-menu) .mn-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+}
+@media (max-width:900px){
+  .hero .copy{justify-content:flex-start;padding-top:calc(var(--head) + 40px)}
+  .hero .copy .wrap>*{max-width:none}
+  .hero .tl{gap:4px}
+  .hero .tab{min-height:64px;padding:10px 8px}.hero .tab b{font-size:14px}.hero .tab span{font-size:11px}.hero .tab::after{display:none}
+  .hero .tabs .wrap{gap:6px}
+  .hero .shade{background:linear-gradient(180deg,rgba(20,23,28,.85) 0%,rgba(20,23,28,.6) 50%,rgba(20,23,28,.85) 100%)}
+}
+@media (prefers-reduced-motion:reduce){.hero *{transition:none!important}}
+@media print{.hero{height:auto;margin:0;background:none;color:var(--ink)}.hero .scene,.hero .shade,.hero .tabs,.hero .credit,.hero .acts{display:none}.hero .copy{position:static;padding:0}.hero h1,.hero .lead,.hero .eyebrow{color:var(--ink)}}
+.mon .scr{position:absolute;inset:12px 12px 14px;background:#fff;overflow:hidden;font-size:12px;color:#1f2430;opacity:0;transition:opacity .35s var(--ease);display:grid;grid-template-columns:184px 1fr;font-feature-settings:"tnum"}
+.mon .scr.on{opacity:1}
+.mon .sb{background:#f7f8fa;border-right:1px solid #e8eaef;padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.mon .sb .lg{display:flex;align-items:center;gap:8px;padding:2px 6px 12px;font-weight:900;font-size:15px;letter-spacing:-.03em}
+.mon .sb .lg i{width:20px;height:20px;border-radius:6px;background:#3B63FB;display:block;position:relative}
+.mon .sb .lg i::after{content:"";position:absolute;left:6px;top:5px;width:6px;height:10px;border:2.5px solid #fff;border-right-width:5px;border-radius:2px 5px 5px 2px;box-sizing:border-box}
+.mon .sb .ws{padding:7px 9px;margin-bottom:10px;font-size:11px;display:flex;justify-content:space-between;color:#3b4256}
+.mon .sb .ws b{font-weight:800;color:#1f2430}
+.mon .sb .gp{font-size:10px;font-weight:700;color:#9aa1b0;padding:8px 8px 4px;letter-spacing:.02em}
+.mon .sb a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;color:#4a5163;font-weight:600}
+.mon .sb a::before{content:"";width:13px;height:13px;border-radius:4px;border:1.6px solid currentColor;opacity:.7;flex:none}
+.mon .sb a.on{background:#eaefff;color:#2448e0;font-weight:800}
+.mon .sb a.sub{padding-left:29px;font-weight:500;font-size:11px}
+.mon .sb a.sub::before{display:none}
+.mon .sb a.sub.on{background:none;color:#2448e0;font-weight:800}
+.mon .sb .me{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px;border-top:1px solid #e8eaef;font-size:10px;color:#7a8194}
+.mon .sb .me span{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#c7d3ff,#8fa6ff)}
+.mon .wk{display:flex;flex-direction:column;min-width:0}
+.mon .tb{height:44px;border-bottom:1px solid #eceef2;display:flex;align-items:center;gap:10px;padding:0 16px}
+.mon .tb .bc{color:#7a8194}
+.mon .tb .bc b{color:#1f2430;font-weight:800}
+.mon .tb .sr{margin-left:auto;width:200px;height:26px;border:1px solid #e3e6ec;border-radius:7px;display:flex;align-items:center;padding:0 8px;color:#9aa1b0;font-size:11px;justify-content:space-between}
+.mon .tb .sr kbd{font:inherit;font-size:10px;border:1px solid #e3e6ec;border-radius:4px;padding:0 4px}
+.mon .tb .tm{font-size:11px;color:#3b4256;background:#f2f4f7;border-radius:999px;padding:4px 9px;font-weight:700}
+.mon .tb .tm::before{content:"●";color:#16a34a;margin-right:4px;font-size:8px;vertical-align:1px}
+.mon .ct{padding:14px 16px;display:grid;gap:12px;align-content:start;position:relative}
+.mon .hd{display:flex;align-items:flex-end;justify-content:space-between}
+.mon .hd h3{font-size:18px;font-weight:800;letter-spacing:-.02em;color:#141824}
+.mon .hd p{font-size:11px;color:#7a8194;margin-top:2px}
+.mon .bt{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:7px;font-weight:800;font-size:11px;background:#1f2430;color:#fff;transition:all .3s}
+.mon .bt.ln{background:#fff;color:#1f2430;box-shadow:inset 0 0 0 1px #e3e6ec}
+.mon .bt.bl{background:#3B63FB}
+.mon .bt.rd{background:#c62a1c}
+.mon .bt.off{background:#eceef2;color:#9aa1b0}
+.mon .cd{border:1px solid #eceef2;border-radius:12px;background:#fff;padding:12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.mon .cd h4{font-size:12px;font-weight:800;color:#141824;display:flex;justify-content:space-between;align-items:center}
+.mon .cd h4 em{font-style:normal;font-size:10px;color:#9aa1b0;font-weight:600}
+.mon .g2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.mon .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mon .k{border:1px solid #eceef2;border-radius:12px;padding:10px 12px;position:relative;overflow:hidden}
+.mon .k small{font-size:10px;color:#7a8194;font-weight:600}
+.mon .k b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em;color:#141824;margin-top:2px}
+.mon .k .dl{font-size:10px;font-weight:800;color:#16a34a}
+.mon .k .dl.dn{color:#c2410c}
+.mon .k svg{position:absolute;right:8px;bottom:8px;width:60px;height:22px}
+.mon .ch{height:118px;margin-top:8px;position:relative}
+.mon .ch svg{width:100%;height:100%}
+.mon .lg2{display:flex;gap:10px;font-size:10px;color:#7a8194}
+.mon .lg2 i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.mon .dn2{display:flex;align-items:center;gap:12px;margin-top:6px}
+.mon .dn2 svg{width:84px;height:84px}
+.mon .dn2 ul{list-style:none;padding:0;display:grid;gap:5px;font-size:10px;color:#4a5163}
+.mon .dn2 li b{color:#141824;margin-left:4px}
+.mon .scr table{border-collapse:collapse;width:100%;font-size:11px}
+.mon .scr th{text-align:left;font-weight:700;color:#7a8194;padding:6px 8px;border-bottom:1px solid #eceef2;font-size:10px}
+.mon .scr td{padding:6px 8px;border-bottom:1px solid #f2f3f6}
+.mon .av{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#eef1f8;color:#4a5163;font-size:9px;font-weight:800;align-items:center;justify-content:center;margin-right:6px;vertical-align:middle}
+.mon .p{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-weight:800;font-size:10px;transition:background .4s,color .4s}
+.mon .p::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.mon .p1{background:#eaefff;color:#2448e0}
+.mon .p2{background:#fff4e0;color:#9a5b00}
+.mon .p3{background:#f1f2f4;color:#5b6170}
+.mon .pr{background:#fdecea;color:#b42318}
+.mon .pg{background:#e6f6ec;color:#15803d}
+.mon .toast{position:absolute;right:16px;top:12px;background:#141824;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:11px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(16,24,40,.25);opacity:0;transform:translateY(-8px);transition:all .4s var(--ease);z-index:2}
+.mon .toast::before{content:"✓";width:16px;height:16px;border-radius:50%;background:#16a34a;display:inline-flex;align-items:center;justify-content:center;font-size:10px}
+.mon .toast.show{opacity:1;transform:none}
+.mon .sp{display:flex;align-items:center;gap:0;margin:4px 0}
+.mon .sp .st{flex:1;display:flex;align-items:center;gap:8px;font-size:11px;color:#7a8194;transition:color .4s}
+.mon .sp .st i{width:22px;height:22px;border-radius:50%;border:2px solid #d5d9e2;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:10px;background:#fff;flex:none;transition:all .4s}
+.mon .sp .st::after{content:"";flex:1;height:2px;background:#e3e6ec;margin-right:8px}
+.mon .sp .st:last-child::after{display:none}
+.mon .sp .st b{display:block;color:#141824;font-size:11px}
+.mon .sp .st.on i{border-color:#3B63FB;background:#3B63FB;color:#fff;}
+.mon .sp .st.dn i{border-color:#3B63FB;color:#3B63FB}
+.mon .fm{display:grid;gap:8px}
+.mon .fl{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;font-size:11px;color:#4a5163}
+.mon .in{height:26px;border:1px solid #e3e6ec;border-radius:7px;display:flex;align-items:center;padding:0 8px;color:#1f2430;font-weight:600}
+.mon .sg{display:flex;background:#f2f4f7;border-radius:8px;padding:2px;gap:2px}
+.mon .sg span{flex:1;text-align:center;padding:4px 0;border-radius:6px;font-weight:700;color:#7a8194}
+.mon .sg .on{background:#fff;color:#141824;box-shadow:0 1px 2px rgba(16,24,40,.1)}
+.mon .tg{width:28px;height:16px;border-radius:999px;background:#3B63FB;position:relative}
+.mon .tg::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.mon .phn{width:124px;height:206px;border-radius:22px;background:#141824;padding:6px;margin:0 auto}
+.mon .phn>div{height:100%;border-radius:17px;background:linear-gradient(180deg,#eef2ff,#fff 45%);text-align:center;padding:18px 10px 0}
+.mon .phn .ok{width:38px;height:38px;border-radius:50%;background:linear-gradient(160deg,#3B63FB,#8fa6ff);margin:10px auto;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.mon .phn .cta{margin-top:12px;background:#3B63FB;color:#fff;border-radius:9px;padding:7px;font-weight:800;font-size:10px}
+.mon .al{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:11px;line-height:1.5}
+.mon .al.wr{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}
+.mon .al.dg{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d}
+.mon .al.in2{background:#eff4ff;border:1px solid #d6e0ff;color:#1e3a8a}
+.mon .al b{display:block;font-size:12px}
+.mon .tag{display:inline-block;background:#b42318;color:#fff;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:800;margin-left:6px;vertical-align:1px}
+.mon .ckl{list-style:none;padding:0;display:grid;gap:7px;margin-top:8px}
+.mon .ckl li{display:flex;align-items:center;gap:8px;font-size:11px;color:#3b4256}
+.mon .ckl li::before{content:"✓";width:16px;height:16px;border-radius:5px;background:#e6f6ec;color:#15803d;font-weight:900;font-size:10px;display:inline-flex;align-items:center;justify-content:center}
+.mon .ckl li.no::before{content:"";background:#fff;box-shadow:inset 0 0 0 1.5px #d5d9e2}
+.mon .rd2{display:grid;gap:8px}
+.mon .rnd{display:flex;align-items:center;gap:10px;border-bottom:1px solid #262930;padding:9px 2px;transition:all .5s}
+.mon .rnd .nm{font-weight:800;font-size:12px;width:56px}
+.mon .rnd .pr2{flex:1;font-size:10px;color:#7a8194}
+.mon .rnd .bar{height:6px;border-radius:3px;background:#eef0f4;margin-top:4px;overflow:hidden}
+.mon .rnd .bar i{display:block;height:100%;background:#3B63FB;border-radius:3px;transition:width .8s var(--ease)}
+.mon .row-new{opacity:0;transform:translateY(-6px);transition:all .5s var(--ease)}
+.mon .row-new.show{opacity:1;transform:none}
+.mon .fls{display:grid;gap:8px}
+.mon .fr{display:grid;grid-template-columns:30px 1fr 64px 22px;align-items:center;gap:10px;border:1px solid #eceef2;border-radius:10px;padding:9px 10px}
+.mon .fr .x{width:30px;height:34px;border-radius:6px;background:#e6f6ec;color:#15803d;font-size:8px;font-weight:900;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.mon .fr b{font-size:12px;display:block}
+.mon .fr small{font-size:10px;color:#7a8194}
+.mon .fr .bar{height:5px;border-radius:3px;background:#eef0f4;overflow:hidden}
+.mon .fr .bar i{display:block;height:100%;width:0;background:#15803d;transition:width 1s var(--ease)}
+.mon .ck{width:20px;height:20px;border-radius:50%;background:#eef0f4;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:900;transition:background .3s}
+.mon .ck.done{background:#15803d}
+.mon .ck.done::after{content:"✓"}
+.mon .fr.done .bar i{width:100%}
+.mon .scr{background:#121317;color:#e6e8ee;grid-template-columns:176px 1fr;gap:0}
+.mon .sb{background:#1a1c21;border:1px solid #262930;border-radius:12px;margin:10px 0 10px 10px;border-right:1px solid #262930}
+.mon .sb .lg{color:#fff}
+.mon .sb .ws{background:none;border:0;border-bottom:1px solid #2a2d34;border-radius:0;padding:4px 6px 10px;color:#a9afbd}
+.mon .sb .ws b{color:#fff}
+.mon .sb .gp{color:#6f7686}
+.mon .sb a{color:#b6bcc9}
+.mon .sb a.on{background:#2a3255;color:#c9d4ff}
+.mon .sb a.sub.on{color:#8fa6ff}
+.mon .sb .me{border-top-color:#2a2d34;color:#7c8394}
+.mon .tb{border-bottom:0}
+.mon .tb .bc{color:#7c8394}
+.mon .tb .bc b{color:#f2f3f6}
+.mon .tb .tm{background:#1f2228;color:#c9cdd6}
+.mon .ct{padding:6px 16px 14px}
+.mon .hd h3{color:#fff}
+.mon .hd p{color:#8a91a1}
+.mon .bt{background:#f2f3f6;color:#121317}
+.mon .bt.ln{background:#1f2228;color:#e6e8ee;box-shadow:inset 0 0 0 1px #30343c}
+.mon .bt.bl{background:#3B63FB;color:#fff}
+.mon .bt.rd{background:#d93a2b;color:#fff}
+.mon .bt.off{background:#24272d;color:#6f7686}
+.mon .cd,.mon .k,.mon .fr{background:#1a1c21;border-color:#262930;box-shadow:none}
+.mon .cd h4{color:#f2f3f6}
+.mon .cd h4 em{color:#6f7686}
+.mon .k small{color:#8a91a1}
+.mon .k b{color:#fff}
+.mon .k .dl{color:#4ade80}
+.mon .k .dl.dn{color:#fb923c}
+.mon .lg2{color:#8a91a1}
+.mon .dn2 ul{color:#b6bcc9}
+.mon .dn2 li b{color:#fff}
+.mon .scr th{color:#7c8394;border-bottom-color:#262930}
+.mon .scr td{border-bottom-color:#202329;color:#d5d8e0}
+.mon .av{background:#262a33;color:#c9cdd6}
+.mon .p1{background:#24305e;color:#a9bbff}
+.mon .p2{background:#3d2e12;color:#fbbf5a}
+.mon .p3{background:#2a2d34;color:#a9afbd}
+.mon .pg{background:#173a26;color:#6ee7a0}
+.mon .pr{background:#45201c;color:#ff9b8f}
+.mon .toast{background:#f2f3f6;color:#121317}
+.mon .sp .st{color:#7c8394}
+.mon .sp .st b{color:#f2f3f6}
+.mon .sp .st i{background:#1a1c21;border-color:#3a3f49;color:#a9afbd}
+.mon .sp .st::after{background:#30343c}
+.mon .sp .st.on i{box-shadow:0 0 0 4px #262a33;color:#fff}
+.mon .sp .st.dn i{background:#1a1c21}
+.mon .fl{color:#a9afbd}
+.mon .in{background:#121317;border-color:#30343c;color:#e6e8ee}
+.mon .sg{background:#121317}
+.mon .sg span{color:#8a91a1}
+.mon .sg .on{background:#2a2d34;color:#fff}
+.mon .al.wr{background:#2b2113;border-color:#4a3519;color:#fcd9a8}
+.mon .al.dg{background:#2c1614;border-color:#5a2520;color:#ffc9c2}
+.mon .al.in2{background:#161d36;border-color:#28346a;color:#c9d4ff}
+.mon .ckl li{color:#c9cdd6}
+.mon .ckl li::before{background:#173a26;color:#6ee7a0}
+.mon .rnd .pr2{color:#8a91a1}
+.mon .rnd .bar,.mon .fr .bar{background:#262930}
+.mon .fr small{color:#8a91a1}
+.mon .fr .x{background:#173a26;color:#6ee7a0}
+.mon .ck{background:#262930}
+.mon .ck.done{background:#16a34a}
+.mon .phn{background:#000;box-shadow:0 0 0 1px #30343c}
+.mon .scr .ch line{stroke:#24272d}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 20.5 6 17 9.5"/><path d="M3.5 11V9.5a3.5 3.5 0 0 1 3.5-3.5h13.5"/><path d="M7 21.5 3.5 18 7 14.5"/><path d="M20.5 13v1.5a3.5 3.5 0 0 1-3.5 3.5H3.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="bar">
+    <div class="wrap">
+      <a class="brand" href="#start" aria-label="PIMS 학교 담당자 안내, 처음 화면"><svg class="wm" viewBox="0 0 324 100" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M0 0H48C70 0 84 13 84 32C84 51 70 64 48 64H24V100H0ZM24 21V43H46C55 43 60 39 60 32C60 25 55 21 46 21Z"/><rect x="94" width="24" height="100"/><path transform="translate(128 0)" d="M0 100V0H30L50 58L70 0H100V100H77V38L59 92H41L23 38V100Z"/><path transform="translate(240 0)" d="M82 22C75 7 60 0 40 0C17 0 2 11 2 29C2 50 20 55 38 59C50 62 54 64 54 70C54 76 48 78 39 78C29 78 21 75 16 66L-4 76C3 92 19 100 39 100C64 100 78 89 78 70C78 48 61 42 44 38C32 36 26 34 26 29C26 24 31 22 40 22C49 22 55 25 61 32Z"/></svg></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="#i-menu"/></svg><span>메뉴</span></button>
+      <nav class="mnav" id="nav" aria-label="안내 메뉴"><ul id="navList"></ul></nav>
+    </div>
+  </div>
+</header>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+<main id="main" tabindex="-1">
+
+<!-- ===================== 처음 화면 ===================== -->
+<section class="page" id="start" data-title="처음 화면">
+  <div class="hero" id="hx">
+   <div class="scene" id="hx-scene" aria-hidden="true">
+    <img class="photo" src="assets/hero-photo.jpg" alt="">
+    <div class="mon" id="hx-mon">
+   <!-- 공통: 왼쪽 메뉴는 노션 매뉴얼 5개 대메뉴, 값은 모두 가상 -->
+   <!-- 준비 -->
+   <div class="scr" data-s="0">
+    <aside class="sb"><div class="lg"><svg viewBox="0 0 324 100" height="13" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H48C70 0 84 13 84 32C84 51 70 64 48 64H24V100H0ZM24 21V43H46C55 43 60 39 60 32C60 25 55 21 46 21Z"/><rect x="94" width="24" height="100"/><path transform="translate(128 0)" d="M0 100V0H30L50 58L70 0H100V100H77V38L59 92H41L23 38V100Z"/><path transform="translate(240 0)" d="M82 22C75 7 60 0 40 0C17 0 2 11 2 29C2 50 20 55 38 59C50 62 54 64 54 70C54 76 48 78 39 78C29 78 21 75 16 66L-4 76C3 92 19 100 39 100C64 100 78 89 78 70C78 48 61 42 44 38C32 36 26 34 26 29C26 24 31 22 40 22C49 22 55 25 61 32Z"/></svg></div><div class="ws"><b>2027 정시</b>시연대학교 ▾</div>
+     <p class="gp">메뉴</p><a>발표 관리</a><a>등록 관리</a><a>환불 관리</a><a>데이터 관리</a><a class="on">서비스 운영 관리</a><a class="sub on">SMS 번호 관리</a><a class="sub">차수 및 기간 설정</a><a class="sub">수정요청게시판</a>
+     <div class="me"><span></span>서비스아이디 000000</div></aside>
+    <div class="wk"><div class="tb"><span class="bc">서비스 운영 관리 › <b>SMS 번호 관리</b></span><span class="tm" style="margin-left:auto">TEST 서버</span><span class="tm">59:42</span></div>
+     <div class="ct">
+      <div class="hd"><div><h3>발신번호 등록</h3><p>문자를 보내려면 발신번호 승인이 먼저 필요해요.</p></div><span class="bt bl">+ 발신번호 신청</span></div>
+      <div class="cd"><h4>신청 진행 상황<em>02-000-0000</em></h4>
+       <div class="sp" id="hx-smsSp" style="margin-top:12px"><div class="st dn"><i>1</i><span><b>신청</b>12.01</span></div><div class="st dn"><i>2</i><span><b>서류 제출</b>12.01</span></div><div class="st on"><i>3</i><span><b>심사</b>진행 중</span></div><div class="st"><i>4</i><span><b>승인</b>약 1주</span></div></div></div>
+      <div class="cd"><h4>등록한 번호<em>2건</em></h4>
+       <table style="margin-top:6px"><tr><th>발신번호</th><th>용도</th><th>제출 서류</th><th>신청일</th><th>상태</th></tr>
+        <tr><td><b>02-000-0000</b></td><td>입학 안내</td><td>제출 완료</td><td>12.01</td><td><span class="p p2" id="hx-smsSt">심사 중</span></td></tr>
+        <tr><td><b>02-000-0001</b></td><td>등록 안내</td><td>제출 완료</td><td>11.20</td><td><span class="p pg">승인</span></td></tr></table></div>
+      <div class="al in2"><span>ⓘ</span><div><b>가장 먼저 신청해요</b>승인까지 약 1주가 걸려요. 승인 전에는 합격 문자를 보낼 수 없어요.</div></div>
+     </div></div>
+   </div>
+   <!-- 발표 전 -->
+   <div class="scr" data-s="1">
+    <aside class="sb"><div class="lg"><svg viewBox="0 0 324 100" height="13" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H48C70 0 84 13 84 32C84 51 70 64 48 64H24V100H0ZM24 21V43H46C55 43 60 39 60 32C60 25 55 21 46 21Z"/><rect x="94" width="24" height="100"/><path transform="translate(128 0)" d="M0 100V0H30L50 58L70 0H100V100H77V38L59 92H41L23 38V100Z"/><path transform="translate(240 0)" d="M82 22C75 7 60 0 40 0C17 0 2 11 2 29C2 50 20 55 38 59C50 62 54 64 54 70C54 76 48 78 39 78C29 78 21 75 16 66L-4 76C3 92 19 100 39 100C64 100 78 89 78 70C78 48 61 42 44 38C32 36 26 34 26 29C26 24 31 22 40 22C49 22 55 25 61 32Z"/></svg></div><div class="ws"><b>2027 정시</b>시연대학교 ▾</div>
+     <p class="gp">메뉴</p><a class="on">발표 관리</a><a class="sub">발표 목록</a><a class="sub on">합격자발표 설정</a><a class="sub">실시간 통계</a><a>등록 관리</a><a>환불 관리</a><a>데이터 관리</a><a>서비스 운영 관리</a>
+     <div class="me"><span></span>서비스아이디 000000</div></aside>
+    <div class="wk"><div class="tb"><span class="bc">발표 관리 › <b>합격자발표 설정</b></span><span class="tm" style="margin-left:auto">TEST 서버</span><span class="tm">58:10</span></div>
+     <div class="ct">
+      <div class="hd"><div><h3>합격자발표 설정</h3><p>2027 정시 최초합격 발표</p></div><div style="display:flex;gap:6px"><span class="bt ln">미리보기</span><span class="bt">저장</span></div></div>
+      <div class="cd" style="padding:10px 14px"><div class="sp" id="hx-steps"><div class="st on"><i>1</i><span><b>발표 목록 선택</b>STEP1</span></div><div class="st"><i>2</i><span><b>기초/레이아웃</b>STEP2</span></div><div class="st"><i>3</i><span><b>로그인 설정</b>STEP3</span></div><div class="st"><i>4</i><span><b>결과 설정</b>STEP4</span></div></div></div>
+      <div class="g2">
+       <div class="cd"><h4>발표 정보<em>자동 저장 안 됨</em></h4>
+        <div class="fm" style="margin-top:10px">
+         <div class="fl">발표 목록<span class="in">2027 정시 · 최초합격 ▾</span></div>
+         <div class="fl">발표 일시<span class="in">2027.02.02 10:00</span></div>
+         <div class="fl">레이아웃<span class="sg"><span class="on">기본형</span><span>이미지형</span></span></div>
+         <div class="fl">문구<span class="in" style="height:54px;align-items:flex-start;padding-top:6px;font-weight:500;color:#4a5163">합격을 축하해요. 등록 기간 안에 등록금을 내 주세요.</span></div>
+         <div class="fl">발표 공개<span style="display:flex;align-items:center;gap:8px"><i class="tg" style="background:#d5d9e2"></i><span style="color:#9aa1b0">점검 뒤 켜요</span></span></div>
+        </div></div>
+       <div class="pv" style="background:#16181c;border-radius:12px;padding:12px"><h4 style="font-size:12px;font-weight:800;color:#f2f3f6;display:flex;justify-content:space-between">미리보기<em>휴대폰</em></h4>
+        <div class="phn" style="margin-top:10px"><div><p style="font-size:9px;color:#7a8194">시연대학교 합격자 발표</p><div class="ok"></div><p style="font-weight:900;font-size:13px;color:#141824">합격을 축하해요</p><p style="font-size:9px;color:#7a8194;margin-top:6px">경영학과 · 최초합격</p><div class="cta">등록 안내 보기</div></div></div></div>
+      </div>
+     </div></div>
+   </div>
+   <!-- 진행 -->
+   <div class="scr" data-s="2">
+    <aside class="sb"><div class="lg"><svg viewBox="0 0 324 100" height="13" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H48C70 0 84 13 84 32C84 51 70 64 48 64H24V100H0ZM24 21V43H46C55 43 60 39 60 32C60 25 55 21 46 21Z"/><rect x="94" width="24" height="100"/><path transform="translate(128 0)" d="M0 100V0H30L50 58L70 0H100V100H77V38L59 92H41L23 38V100Z"/><path transform="translate(240 0)" d="M82 22C75 7 60 0 40 0C17 0 2 11 2 29C2 50 20 55 38 59C50 62 54 64 54 70C54 76 48 78 39 78C29 78 21 75 16 66L-4 76C3 92 19 100 39 100C64 100 78 89 78 70C78 48 61 42 44 38C32 36 26 34 26 29C26 24 31 22 40 22C49 22 55 25 61 32Z"/></svg></div><div class="ws"><b>2027 정시</b>시연대학교 ▾</div>
+     <p class="gp">메뉴</p><a class="on">발표 관리</a><a class="sub">발표 목록</a><a class="sub">합격자발표 설정</a><a class="sub on">실시간 통계</a><a>등록 관리</a><a>환불 관리</a><a>데이터 관리</a><a>서비스 운영 관리</a>
+     <div class="me"><span></span>서비스아이디 000000</div></aside>
+    <div class="wk"><div class="tb"><span class="bc">발표 관리 › <b>실시간 통계</b></span><span class="tm" style="margin-left:auto">TEST 서버</span><span class="tm">54:31</span></div>
+     <div class="ct"><div class="toast" id="hx-toast">SMS 발송 완료 · 1건</div>
+      <div class="hd"><div><h3>실시간 통계</h3><p>1차 등록 기간 · 02.10 ~ 02.12</p></div><span class="bt ln">엑셀저장</span></div>
+      <div class="kp">
+       <div class="k"><small>합격</small><b id="hx-kA">1,240</b><span class="dl">최초합격</span><svg viewBox="0 0 60 22"><path d="M0 18L10 16L20 17L30 11L40 12L50 6L60 4" fill="none" stroke="#3B63FB" stroke-width="2"/></svg></div>
+       <div class="k"><small>등록 완료</small><b id="hx-kR">982</b><span class="dl">79.2%</span><svg viewBox="0 0 60 22"><path d="M0 20L10 17L20 13L30 12L40 8L50 6L60 3" fill="none" stroke="#16a34a" stroke-width="2"/></svg></div>
+       <div class="k"><small>환불 신청</small><b>31</b><span class="dl dn">승인 대기 6</span><svg viewBox="0 0 60 22"><path d="M0 16L10 15L20 17L30 12L40 14L50 10L60 11" fill="none" stroke="#c2410c" stroke-width="2"/></svg></div>
+       <div class="k"><small>예비 대상</small><b id="hx-kW">214</b><span class="dl" style="color:#7a8194">충원 대기</span><svg viewBox="0 0 60 22"><path d="M0 6L10 7L20 9L30 10L40 12L50 14L60 15" fill="none" stroke="#9aa1b0" stroke-width="2"/></svg></div>
+      </div>
+      <div class="g2">
+       <div class="cd"><h4>시간대별 등록<span class="lg2"><span><i style="background:#3B63FB"></i>등록 완료</span><span><i style="background:#c7d3ff"></i>결제 시도</span></span></h4>
+        <div class="ch"><svg viewBox="0 0 460 118" preserveAspectRatio="none">
+         <g stroke="#262930"><line x1="0" y1="20" x2="460" y2="20"/><line x1="0" y1="55" x2="460" y2="55"/><line x1="0" y1="90" x2="460" y2="90"/></g>
+         <defs><linearGradient id="hx-ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B63FB" stop-opacity=".28"/><stop offset="1" stop-color="#3B63FB" stop-opacity="0"/></linearGradient></defs>
+         <path d="M0 96C40 92 60 70 100 66S170 40 210 44S290 22 330 26S410 14 460 10" fill="none" stroke="#c7d3ff" stroke-width="2.5"/>
+         <path d="M0 104C40 100 60 84 100 80S170 60 210 62S290 42 330 44S410 30 460 26V118H0Z" fill="url(#hx-ga)"/>
+         <path d="M0 104C40 100 60 84 100 80S170 60 210 62S290 42 330 44S410 30 460 26" fill="none" stroke="#3B63FB" stroke-width="2.5"/>
+         <circle cx="460" cy="26" r="4" fill="#3B63FB" stroke="#121317" stroke-width="2"/></svg></div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:#9aa1b0"><span>10시</span><span>12시</span><span>14시</span><span>16시</span><span>18시</span></div></div>
+       <div class="cd"><h4>등록 상태<em>합격 1,240명</em></h4>
+        <div class="dn2"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#262930" stroke-width="6"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#3B63FB" stroke-width="6" stroke-dasharray="79 21" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#f59e0b" stroke-width="6" stroke-dasharray="18 82" stroke-dashoffset="-54"/><text x="21" y="23.5" text-anchor="middle" font-size="7" font-weight="900" fill="#ffffff">79%</text></svg>
+         <ul><li><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:#3B63FB;margin-right:5px"></i>등록 완료<b>982</b></li><li><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:#f59e0b;margin-right:5px"></i>미결제<b>227</b></li><li><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:#eef0f4;margin-right:5px"></i>환불<b>31</b></li></ul></div></div>
+      </div>
+      <div class="cd" style="padding:8px 12px"><table><tr><th>수험번호</th><th>이름</th><th>모집단위</th><th>합격여부</th><th>등록</th></tr>
+       <tr><td>26100002</td><td><span class="av">이</span>이가상</td><td>경영학과</td><td><span class="p p1">합격</span></td><td id="hx-r2">미결제</td></tr>
+       <tr><td>26100003</td><td><span class="av">박</span>박예시</td><td>경영학과</td><td><span class="p p2" id="hx-r3">예비</span></td><td>-</td></tr>
+       <tr><td>26100005</td><td><span class="av">정</span>정샘플</td><td>국어국문학과</td><td><span class="p p1">합격</span></td><td>결제</td></tr></table></div>
+     </div></div>
+   </div>
+   <!-- 마감 -->
+   <div class="scr" data-s="3">
+    <aside class="sb"><div class="lg"><svg viewBox="0 0 324 100" height="13" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H48C70 0 84 13 84 32C84 51 70 64 48 64H24V100H0ZM24 21V43H46C55 43 60 39 60 32C60 25 55 21 46 21Z"/><rect x="94" width="24" height="100"/><path transform="translate(128 0)" d="M0 100V0H30L50 58L70 0H100V100H77V38L59 92H41L23 38V100Z"/><path transform="translate(240 0)" d="M82 22C75 7 60 0 40 0C17 0 2 11 2 29C2 50 20 55 38 59C50 62 54 64 54 70C54 76 48 78 39 78C29 78 21 75 16 66L-4 76C3 92 19 100 39 100C64 100 78 89 78 70C78 48 61 42 44 38C32 36 26 34 26 29C26 24 31 22 40 22C49 22 55 25 61 32Z"/></svg></div><div class="ws"><b>2027 정시</b>시연대학교 ▾</div>
+     <p class="gp">메뉴</p><a>발표 관리</a><a>등록 관리</a><a>환불 관리</a><a>데이터 관리</a><a class="on">서비스 운영 관리</a><a class="sub">SMS 번호 관리</a><a class="sub on">차수 및 기간 설정</a><a class="sub">수정요청게시판</a>
+     <div class="me"><span></span>서비스아이디 000000</div></aside>
+    <div class="wk"><div class="tb"><span class="bc">서비스 운영 관리 › <b>차수 및 기간 설정</b></span><span class="tm" style="margin-left:auto">TEST 서버</span><span class="tm">49:05</span></div>
+     <div class="ct">
+      <div class="hd"><div><h3>차수 및 기간 설정</h3><p>마감하면 다음 차수가 만들어지고 발표 목록에도 추가돼요.</p></div><span class="bt ln">엑셀저장</span></div>
+      <div class="al dg"><span>⚠</span><div><b>마감처리는 되돌릴 수 없어요<span class="tag">복구 불가</span></b>미결제자와 환불 상태를 확인하고, 엑셀저장으로 백업한 뒤 눌러요.</div></div>
+      <div class="g2">
+       <div class="cd"><h4>차수<em>2027 정시</em></h4>
+        <div class="rd2" style="margin-top:10px">
+         <div class="rnd"><span class="nm">1차</span><div class="pr2">등록 02.10 ~ 02.12 · 982 / 1,240명<div class="bar"><i id="hx-c1bar" style="width:79%"></i></div></div><span class="p p1" id="hx-c1">진행 중</span><span class="bt rd" id="hx-cBtn">마감처리</span></div>
+         <div class="rnd row-new" id="hx-c2"><span class="nm">추가1차</span><div class="pr2">기간 입력 필요<div class="bar"><i style="width:0"></i></div></div><span class="p p3">대기</span><span class="bt ln">기간 설정</span></div>
+        </div></div>
+       <div class="cd"><h4>마감 전 확인<em>3개</em></h4>
+        <ul class="ckl"><li>미결제자 확인</li><li>환불 상태 확인</li><li>엑셀저장으로 백업</li></ul></div>
+      </div>
+     </div></div>
+   </div>
+   <!-- 확인 -->
+   <div class="scr" data-s="4">
+    <aside class="sb"><div class="lg"><svg viewBox="0 0 324 100" height="13" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H48C70 0 84 13 84 32C84 51 70 64 48 64H24V100H0ZM24 21V43H46C55 43 60 39 60 32C60 25 55 21 46 21Z"/><rect x="94" width="24" height="100"/><path transform="translate(128 0)" d="M0 100V0H30L50 58L70 0H100V100H77V38L59 92H41L23 38V100Z"/><path transform="translate(240 0)" d="M82 22C75 7 60 0 40 0C17 0 2 11 2 29C2 50 20 55 38 59C50 62 54 64 54 70C54 76 48 78 39 78C29 78 21 75 16 66L-4 76C3 92 19 100 39 100C64 100 78 89 78 70C78 48 61 42 44 38C32 36 26 34 26 29C26 24 31 22 40 22C49 22 55 25 61 32Z"/></svg></div><div class="ws"><b>2027 정시</b>시연대학교 ▾</div>
+     <p class="gp">메뉴</p><a>발표 관리</a><a>등록 관리</a><a>환불 관리</a><a class="on">데이터 관리</a><a class="sub on">데이터 다운로드</a><a>서비스 운영 관리</a>
+     <div class="me"><span></span>서비스아이디 000000</div></aside>
+    <div class="wk"><div class="tb"><span class="bc">데이터 관리 › <b>데이터 다운로드</b></span><span class="tm" style="margin-left:auto">TEST 서버</span><span class="tm">57:48</span></div>
+     <div class="ct">
+      <div class="hd"><div><h3>데이터 다운로드</h3><p>시즌이 끝나면 필요한 자료를 내려받아 보관해요.</p></div><span class="bt">선택 내려받기</span></div>
+      <div class="fls">
+       <div class="fr"><span class="x">XLSX</span><div><b>대교협 제출 자료</b><small>2027 정시 · 전체 차수</small></div><div class="bar"><i></i></div><span class="ck" data-ck></span></div>
+       <div class="fr"><span class="x">XLSX</span><div><b>등록금 납입내역</b><small>1차 ~ 추가1차</small></div><div class="bar"><i></i></div><span class="ck" data-ck></span></div>
+       <div class="fr"><span class="x">XLSX</span><div><b>장학재단 수납원장</b><small>2027 정시</small></div><div class="bar"><i></i></div><span class="ck" data-ck></span></div>
+      </div>
+      <div class="al wr"><span>ⓘ</span><div><b>개인정보가 들어 있어요</b>내려받은 파일은 학교 보관 규정에 따라 관리해요.</div></div>
+     </div></div>
+   </div>
+    </div>
+    <img class="ov" src="assets/hero-overlay.png" alt="">
+   </div>
+   <div class="shade"></div>
+   <div class="copy"><div class="wrap">
+    <p class="eyebrow swap" id="hx-eb">합격자통합관리시스템 PIMS</p>
+    <h1 class="swap" id="hx-ttl" tabindex="-1">발표부터 충원까지, 한 시즌을 한 흐름으로</h1>
+    <p class="lead swap" id="hx-ld" aria-live="polite">처음 맡은 담당자도 운영부에 묻지 않고 한 시즌 순서와 위험한 버튼을 알 수 있게 정리했어요.</p>
+    <div class="acts"><a class="btn light" href="#flow">시작하기<svg aria-hidden="true" width="18" height="18"><use href="#i-arrow"/></svg></a><a class="btn o-light" href="#faq">안내에서 찾기</a></div>
+   </div></div>
+   <div class="tabs"><div class="wrap">
+    <ul class="tl" aria-label="한 시즌 다섯 구간">
+     <li><a class="tab" data-i="0" href="#flow-prep"><b>준비</b><span>1~2단계</span><i></i></a></li>
+     <li><a class="tab" data-i="1" href="#flow-before"><b>발표 전</b><span>3~8단계</span><i></i></a></li>
+     <li><a class="tab" data-i="2" href="#flow-run"><b>진행</b><span>9~10단계</span><i></i></a></li>
+     <li><a class="tab" data-i="3" href="#flow-end"><b>마감</b><span>11~12단계</span><i></i></a></li>
+     <li><a class="tab" data-i="4" href="#flow-done"><b>확인</b><span>13단계</span><i></i></a></li>
+    </ul>
+    <button class="play" id="hx-play" type="button" aria-pressed="false" aria-label="화면 움직임 재생"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="hx-pi" fill="currentColor" d="M4 2l10 6-10 6z"/></svg></button>
+   </div></div>
+   <p class="credit">사진: Unsplash · 모니터 속 화면은 가상 데이터로 다시 그림</p>
+  </div>
+
+  <div class="hsec" id="start-task">
+    <div class="wrap">
+      <h2 class="c">지금 어떤 일을 하시나요?</h2>
+      <p class="c">상황을 고르면 먼저 볼 페이지로 가요.</p>
+      <div class="tasks">
+        <a class="task" href="#flow"><span class="media m1"><b>처음</b><span>한 시즌 13단계</span></span><h3>처음 맡았어요</h3><p>한 시즌의 순서와 화면에 나오는 말부터 봐요.</p><span class="more">업무 흐름 보기<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="task" href="#data"><span class="media m2"><b>준비</b><span>1~8단계</span></span><h3>시즌을 준비해요</h3><p>기본데이터를 올리고 발표·등록·환불 페이지를 만들어요.</p><span class="more">기본데이터 업로드 보기<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="task" href="#setup"><span class="media m3"><b>진행</b><span>9~10단계</span></span><h3>발표·등록 중이에요</h3><p>공개 전 점검, 등록·환불 처리, 문자 발송을 확인해요.</p><span class="more">발표·등록·환불 보기<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="task" href="#close"><span class="media m4"><b>마감·충원</b><span>11~13단계</span></span><h3>마감하고 충원해요</h3><p>차수 마감, 추가 합격자 선발과 전송, 전송 뒤 확인까지.</p><span class="more">마감과 충원 보기<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hsec band" id="start-five">
+    <div class="wrap">
+      <h2 class="c">작업 전에 꼭 알아 둘 다섯 가지</h2>
+      <p class="c">어느 페이지를 보든 먼저 확인할 공통 규칙이에요.</p>
+      <ul class="five">
+        <li><span class="num">1</span><b>모든 화면은 왼쪽 위 모집구분 기준이에요</b><p>수시, 정시, 추가모집이 각각 다른 모집구분(서비스아이디 6자리)이에요. 작업 전에 왼쪽 위 선택값부터 확인해요.</p></li>
+        <li><span class="num">2</span><b>보이는 메뉴는 학교마다 달라요</b><p>계약한 서비스와 계정 권한에 따라 메뉴가 달라요. 이 안내에 있는 메뉴가 없으면 담당 운영자에게 확인해요.</p></li>
+        <li><span class="num">3</span><b>60분 동안 움직임이 없으면 로그아웃돼요</b><p>오른쪽 위 타이머를 확인하고, 긴 문구를 쓸 때는 중간중간 저장해요.</p></li>
+        <li><span class="num">4</span><b>되돌릴 수 없는 버튼이 있어요</b><p>학생데이터 삭제, 마감처리, 주소 재발급 같은 버튼은 누르기 전에 엑셀저장으로 백업해요. 해당 단계 안에서도 경고로 알려 드려요.</p></li>
+        <li><span class="num">5</span><b>문의할 때는 서비스아이디를 알려 줘요</b><p>화면 왼쪽 아래에 있는 번호예요. 기록이 남아야 하는 요청은 서비스 운영 관리 › 수정요청게시판이 좋아요.</p></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hsec" id="start-login">
+    <div class="wrap">
+      <h2 class="c">접속과 로그인</h2>
+      <p class="c">서버는 두 곳이에요. 실제 업무는 운영 서버에서 해요.</p>
+      <div class="login-grid">
+        <div class="table">
+          <table class="stack">
+            <caption>서버 두 곳</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">주소</th><th scope="col">쓰는 때</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="구분">운영 서버</th><td data-l="주소">pimsadmin.<wbr>jinhakapply.com</td><td data-l="쓰는 때">실제 발표·등록·환불 업무</td></tr>
+              <tr><th scope="row" data-l="구분">테스트 서버</th><td data-l="주소">pimstestadmin.<wbr>jinhakapply.com</td><td data-l="쓰는 때">설정 연습, 화면 미리 확인. 화면 위에 TEST 표시가 있어요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="steps" style="margin-top:0">
+          <li><b>아이디와 비밀번호로 로그인</b>발급받은 아이디와 비밀번호를 넣고 LOGIN을 눌러요.</li>
+          <li><b>공인인증서 선택</b>인증서 선택 창(AnySign)에서 본인 인증서를 고르고 인증서 비밀번호를 넣어요. 인증서를 등록하지 않은 계정은 인증서 등록 화면으로 넘어가요.</li>
+          <li><b>모집구분 고르기</b>왼쪽 위에서 모집구분을 고르고 작업을 시작해요.</li>
+        </ol>
+      </div>
+      <div class="login-more">
+        <details>
+          <summary>로그인이 안 될 때<svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="ans">
+            <p>IP 접근 제한을 켠 학교는 등록된 IP에서만 접속돼요. 로그인 화면에 보이는 접속 IP를 IP 관리 권한이 있는 담당자나 담당 운영자에게 전달해 등록을 요청해요.</p>
+            <p>인증서 선택 창이 안 뜨면 로그인 화면의 [인증서 모듈 다운로드]로 다시 설치한 뒤 브라우저를 새로 열어요.</p>
+          </div>
+        </details>
+        <p class="dz"><span class="tag">되돌릴 수 없음</span><span>IP 접근 제어의 <b>IP 삭제</b>, <b>IP접속제한 해제</b>, 외부연동의 <b>API 키 교체</b>는 바로 적용돼요. 지금 쓰는 PC의 IP를 지우면 접속이 끊길 수 있어요. <a href="#danger">전체 목록</a></span></p>
+        <div class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><b>테스트 서버 링크는 공개하지 않아요</b><p>발표·등록 링크를 학교 홈페이지에 걸 때는 반드시 운영 서버 주소를 써요.</p></div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/1-472fd6531846463eb9fb9d5de14baea7" target="_blank" rel="noopener">1장 로그인과 기본 화면</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hsec dark" id="start-danger">
+    <div class="wrap">
+      <h2 class="c">누르기 전에 한 번 더 확인할 버튼</h2>
+      <p class="c">PIMS 12개, 충원(녹취) 시스템 4개예요. 결과를 되돌리기 어렵거나 지원자에게 바로 영향을 줘요. 먼저 엑셀저장으로 백업하고, 확신이 없으면 담당 운영자와 이야기해요.</p>
+      <ul class="dgrid">
+        <li><b>학생데이터 삭제<span class="badge red">되돌릴 수 없음</span></b><span>지원자 데이터와 로그를 전부 지워요. 최초 발표 전에만 써요.</span></li>
+        <li><b>마감처리<span class="badge red">되돌리기 어려움</span></b><span>차수를 확정하고 다음 차수를 만들어요. 미결제자, 환불 상태를 먼저 확인해요.</span></li>
+        <li><b>주소 재발급<span class="badge red">되돌릴 수 없음</span></b><span>기존 링크를 쓸 수 없게 돼요. 학교 홈페이지 링크도 바로 바꿔요.</span></li>
+        <li><b>환불자 선택승인·완료처리<span class="badge red">되돌릴 수 없음</span></b><span>지원자에게 알림톡이 가요. 재무 부서와 대상자를 확정한 뒤 실행해요.</span></li>
+        <li><b>충원데이터 내보내기<span class="badge red">되돌릴 수 없음</span></b><span>PIMS 상태가 예비에서 합격으로 바뀌어요. 차수와 인원을 확인한 뒤 전송해요.</span></li>
+        <li><b>초기화 후 등록 (충원 시스템)<span class="badge red">되돌릴 수 없음</span></b><span>그 모집시기의 기존 데이터를 지우고 다시 올려요.</span></li>
+      </ul>
+      <p class="center"><a class="btn light" href="#danger">16개 전체 보기</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 업무 흐름 ===================== -->
+<section class="page" id="flow" data-title="한 시즌 업무 흐름">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#start">처음 화면</a> › 업무 흐름</p>
+      <h1 tabindex="-1">모집구분 하나를 시작해서 마무리하기까지 13단계</h1>
+      <p class="lead">수시, 정시처럼 모집구분 하나를 처음 상태에서 끝낼 때까지의 순서예요. <span class="badge red">필수</span> 표시는 빠뜨리면 발표나 등록이 진행되지 않는 단계예요.</p>
+      <nav class="onpage" aria-label="이 페이지 목차"></nav>
+    </div>
+    <div class="body">
+      <div class="sec" id="flow-prep">
+        <h2>준비 <span class="sr">(1~2단계)</span></h2>
+        <ol class="steps">
+          <li><b>접속 환경 확인</b>로그인, 모집구분 선택, 담당 운영자 확인. 필요하면 IP 등록, 관리자 계정 추가.</li>
+          <li><b>SMS 발신번호 등록 <span class="badge red">필수</span></b>승인까지 약 1주가 걸려서 가장 먼저 신청해요. 방법은 <a href="#setup-sms">발신번호 등록</a>에 있어요.</li>
+        </ol>
+      </div>
+      <div class="sec" id="flow-before">
+        <h2>발표 전 <span class="sr">(3~8단계)</span></h2>
+        <ol class="steps" style="counter-reset:s 2">
+          <li><b>기본데이터 업로드 <span class="badge red">필수</span></b>지원자, 합격여부, 금액을 올려요. 오류가 나면 고쳐서 다시 올려요. <a href="#data">기본데이터 안내</a></li>
+          <li><b>코드·추가데이터 확인</b>코드관리에서 전형·모집단위를 확인해요. 필요하면 정원, 순서, 장학재단 정보를 더해요.</li>
+          <li><b>발표 페이지 만들기 <span class="badge red">필수</span></b>합격자발표 설정 STEP1~4. 기간, 범위, 로그인, 결과 문구. <a href="#setup-notice">발표 페이지</a></li>
+          <li><b>등록·환불 페이지 만들기 <span class="badge red">필수</span></b>등록페이지, 환불페이지 화면을 설정해요. 장학자는 장학 관리에 올려요.</li>
+          <li><b>등록·환불 기간 설정 <span class="badge red">필수</span></b>차수 및 기간 설정에서 차수별 등록·환불(포기) 기간을 넣어요.</li>
+          <li><b>미리보기로 최종 점검</b>합격, 불합격, 예비 화면을 각각 확인한 뒤 링크를 공개해요. 아래 <a href="#flow-check">공개 전 확인</a>을 써요.</li>
+        </ol>
+      </div>
+      <div class="sec" id="flow-run">
+        <h2>진행 <span class="sr">(9~10단계)</span></h2>
+        <ol class="steps" style="counter-reset:s 8">
+          <li><b>발표·등록 모니터링</b>왼쪽 실시간 통계, 등록 대상자, 실패자 조회, 통계 현황을 봐요.</li>
+          <li><b>환불 처리</b>신청, 승인, 완료 순서예요. 학사·재무 부서와 승인 기준을 미리 정해요. <a href="#setup-refund">환불 처리</a></li>
+        </ol>
+      </div>
+      <div class="sec" id="flow-end">
+        <h2>마감 <span class="sr">(11~12단계)</span></h2>
+        <ol class="steps" style="counter-reset:s 10">
+          <li><b>차수 마감처리</b>등록기간이 끝나면 마감처리해요. 다음 차수가 자동으로 생겨요. <a href="#close">마감과 충원</a></li>
+          <li><b>충원(추가 합격)</b>예비순위 확인, 다음 차수 발표 설정, 등록, 마감. 충원이 끝날 때까지 9~12단계를 반복해요.</li>
+        </ol>
+        <p class="dz"><span class="tag">되돌리기 어려움</span><span>마감처리는 차수를 확정해요. 되돌릴 때는 담당 운영자와 먼저 이야기해요. 누르기 전에 미결제자와 환불 상태를 확인해요. <a href="#close-do">등록 마감처리</a></span></p>
+      </div>
+      <div class="sec" id="flow-done">
+        <h2>확인 <span class="sr">(13단계)</span></h2>
+        <ol class="steps" style="counter-reset:s 12">
+          <li><b>데이터 다운로드</b>대교협 제출 자료, 납입내역 등을 내려받아 보관해요.</li>
+        </ol>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/2-9446f00b49a24a519008bb69a0e5f21a" target="_blank" rel="noopener">2장 한눈에 보는 업무 흐름</a></p>
+      </div>
+      <div class="sec" id="flow-check">
+        <h2>발표 공개 전 확인</h2>
+        <p>링크를 공개하기 직전에 하나씩 체크해요. 체크 표시는 이 브라우저에만 저장되는 메모예요.</p>
+        <ul class="check" data-store="flow-check">
+          <li><label><input type="checkbox"><span>기본데이터의 합격여부, 합격차수, 예비순위가 맞는지 대상자 조회에서 표본으로 확인했어요.</span></label></li>
+          <li><label><input type="checkbox"><span>발표기간(실제)이 정확하고, 발표범위(전형·모집단위)를 선택했어요.</span></label></li>
+          <li><label><input type="checkbox"><span>STEP4 결과 화면을 상태 다섯 가지(합격-미결제, 합격-결제, 예비대상, 불합격, 합격 후 불합격) 모두 설정했어요.</span></label></li>
+          <li><label><input type="checkbox"><span>미리보기에서 합격증, 고지서, 등록페이지 연결 버튼을 눌러 실제로 동작하는지 봤어요.</span></label></li>
+          <li><label><input type="checkbox"><span>등록·환불 페이지 SMS 탭에 발신번호가 선택돼 있어요.</span></label></li>
+          <li><label><input type="checkbox"><span>공개할 운영 서버 링크를 복사해 학교 홈페이지에 연결했어요.</span></label></li>
+        </ul>
+        <div class="check-foot"><span class="count" aria-live="polite"></span><button class="linkbtn reset" type="button">체크 모두 지우기</button></div>
+      </div>
+    </div>
+    <nav class="pager" aria-label="이전 다음 페이지"></nav>
+  </div>
+</section>
+
+<!-- ===================== 기본데이터 ===================== -->
+<section class="page" id="data" data-title="기본데이터 업로드">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#start">처음 화면</a> › 설정과 데이터 › 3단계</p>
+      <h1 tabindex="-1">기본데이터 업로드</h1>
+      <p class="lead">기본데이터는 지원자별 모집단위, 전형, 납부금액, 장학금액, 합격여부를 담은 엑셀 파일이에요. PIMS의 모든 기능이 이 파일에서 시작해요.</p>
+      <nav class="onpage" aria-label="이 페이지 목차"></nav>
+    </div>
+    <div class="body">
+      <div class="sec" id="data-video">
+        <h2>영상으로 보기</h2>
+        <p>샘플 파일 화면을 따라가며 설명해요. 재생 버튼을 눌러야 시작하고, 자막을 켤 수 있어요. 내용은 아래 글과 같아요.</p>
+        <div class="video">
+          <video controls preload="metadata" src="pims-basic-data.mp4" aria-label="기본데이터 업로드 설명 영상"></video>
+          <div class="ph"><b>영상 준비 중</b><span>영상이 확정되면 이 자리에서 바로 볼 수 있어요. 지금은 아래 글로 확인해요.</span><span class="who" aria-hidden="true">캐릭터<br>기본 위치</span></div>
+        </div>
+      </div>
+      <div class="sec" id="data-steps">
+        <h2>올리는 순서</h2>
+        <p class="path">메뉴 <b>데이터 관리 › 기본데이터 업로드</b></p>
+        <ol class="steps">
+          <li><b>양식 내려받기</b>샘플보기로 양식을 내려받아요. 전년도에 쓰던 서비스는 같은 양식을 그대로 쓰고, 처음이면 [SheetExample] 시트의 작성법을 봐요.</li>
+          <li><b>[Sheet1]에 데이터 적기</b>선택 칸은 비워도 올라가요. 코드값(모집시기코드, 군코드, 합격여부 등)은 [SheetExample] 기준을 따라요.</li>
+          <li><b>파일 올리기</b>xls, xlsx 파일을 골라 업로드를 눌러요. 수험번호 중복, 필수 칸 누락, 코드값 오류를 시스템이 자동으로 검사해요.</li>
+          <li><b>실패하면 고쳐서 다시</b>실패 원인이 표시돼요. 고친 뒤 다시 올려요.</li>
+          <li><b>인원 확인</b>대상자 조회와 왼쪽 실시간 통계에서 인원이 맞는지 확인해요.</li>
+        </ol>
+      </div>
+      <div class="sec" id="data-cols">
+        <h2>샘플 파일은 학생 한 명이 한 줄이에요</h2>
+        <p>「시스템 기본데이터 업로드 샘플 ver 2.0」의 [Sheet1] 첫 줄을 다시 그렸어요. 칸은 모두 56개이고, 꼭 채울 칸은 16개예요. 이름과 번호는 가상 값이고, 주민등록번호 뒷자리는 가렸어요.</p>
+        <ul class="legend"><li><span class="kind r"><span aria-hidden="true">●</span>필수</span> 항상 채워요, 16칸</li><li><span class="kind c"><span aria-hidden="true">◐</span>조건부</span> 그 기능을 쓰면 채워요, 8칸</li><li><span class="kind o"><span aria-hidden="true">○</span>선택</span> 필요할 때만, 32칸</li></ul>
+        <div class="sheet" tabindex="0" role="region" aria-label="샘플 파일 첫 줄, 옆으로 밀어 보기"><table><caption class="sr">샘플 파일 첫 줄 56칸. 칸 이름 뒤 괄호는 구분이에요.</caption><thead><tr><th scope="col" class="r"><span aria-hidden="true">● </span>모집시기코드<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>모집시기명<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>군코드<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>군명<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>합격차수<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>수험번호<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>학생이름<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>학생주민등록번호<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>합격여부<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>사정제외여부<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>등록여부<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>환불여부<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>전형코드<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>전형명<span class="sr"> (필수)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>캠퍼스코드<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>캠퍼스명<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>상위모집단위(대학)코드<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>상위모집단위(대학)명<span class="sr"> (선택)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>모집단위코드<span class="sr"> (필수)</span></th><th scope="col" class="r"><span aria-hidden="true">● </span>모집단위명<span class="sr"> (필수)</span></th><th scope="col" class="c"><span aria-hidden="true">◐ </span>모집단위석차<span class="sr"> (조건부)</span></th><th scope="col" class="c"><span aria-hidden="true">◐ </span>예비순위<span class="sr"> (조건부)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>전공코드<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>전공명<span class="sr"> (선택)</span></th><th scope="col" class="c"><span aria-hidden="true">◐ </span>결제 가상계좌은행<span class="sr"> (조건부)</span></th><th scope="col" class="c"><span aria-hidden="true">◐ </span>결제 가상계좌번호<span class="sr"> (조건부)</span></th><th scope="col" class="c"><span aria-hidden="true">◐ </span>환불 은행코드<span class="sr"> (조건부)</span></th><th scope="col" class="c"><span aria-hidden="true">◐ </span>환불 은행이름<span class="sr"> (조건부)</span></th><th scope="col" class="c"><span aria-hidden="true">◐ </span>환불 계좌번호<span class="sr"> (조건부)</span></th><th scope="col" class="c"><span aria-hidden="true">◐ </span>환불 계좌예금주<span class="sr"> (조건부)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>학과주야구분<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>학생Email<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>학생집전화번호<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>학생휴대폰번호<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>학생우편번호<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>학생집주소1<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>학생집주소(세부주소)<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>고교코드<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>졸업년도<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>부모님성함<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>추가연락처1<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>추가연락처2<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>고사구분<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>고사건물<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>고사대기실<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>고사일<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>입실시간<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>링크<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>장학금명<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>입학금*<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>등록금*<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>총학생회비<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>교지비<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>OT비<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>예치금$<span class="sr"> (선택)</span></th><th scope="col" class="o"><span aria-hidden="true">○ </span>장학금#<span class="sr"> (선택)</span></th></tr></thead><tbody><tr><td>1</td><td>정시</td><td>1</td><td>가군</td><td>1</td><td>26100001</td><td>김진학</td><td>070101-3******</td><td>1</td><td>0</td><td>0</td><td>0</td><td>11</td><td>일반전형</td><td>1</td><td>서울캠퍼스</td><td>111</td><td>인문대학</td><td>12</td><td>국어국문학과</td><td>1</td><td>0</td><td>A</td><td>문예비평</td><td>04</td><td>(가상 계좌)</td><td>(코드)</td><td>OO은행</td><td>000-0000-0000</td><td>김진학</td><td>J</td><td>student@example.com</td><td>02-000-0000</td><td>010-0000-0000</td><td>00000</td><td>서울시 종로구</td><td>101동 101호</td><td>(NEIS 코드)</td><td>2026</td><td>(가상 이름)</td><td>010-0000-0000</td><td>010-0000-0000</td><td>면접</td><td>학생회관</td><td>101호</td><td>2026-12-31</td><td>09:00</td><td>https://…</td><td>학과수석</td><td>500000</td><td>4000000</td><td>10000</td><td>10000</td><td>100000</td><td>0</td><td>4000000</td></tr></tbody></table></div>
+        <p class="sheet-help">옆으로 밀면 56칸이 이어져요. 키보드는 표를 선택한 뒤 왼쪽, 오른쪽 화살표로 움직여요.</p>
+        <h2 id="data-groups" style="margin-top:56px">칸은 8개 묶음으로 보면 쉬워요</h2>
+        <div class="grp"><h3>1. 모집 구분 <small style="font-size:15px;font-weight:400;color:var(--muted)">필수 4칸</small></h3><div class="table"><table class="stack"><thead><tr><th scope="col">칸 이름</th><th scope="col">구분</th><th scope="col">예시 값</th><th scope="col">적는 법</th></tr></thead><tbody><tr><th scope="row" data-l="칸 이름">모집시기코드</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">1</td><td data-l="적는 법">숫자 코드예요. 예: 정시 1, 수시 2, 편입 3. 전체 값은 양식의 [SheetExample] 시트에 있어요.</td></tr><tr><th scope="row" data-l="칸 이름">모집시기명</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">정시</td><td data-l="적는 법">모집시기 이름</td></tr><tr><th scope="row" data-l="칸 이름">군코드</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">1</td><td data-l="적는 법">0~9 한 자리 숫자. 보통 수시 0, 정시 가군 1, 나군 2, 다군 3</td></tr><tr><th scope="row" data-l="칸 이름">군명</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">가군</td><td data-l="적는 법">모집군 이름</td></tr></tbody></table></div></div><div class="grp"><h3>2. 학생 <small style="font-size:15px;font-weight:400;color:var(--muted)">필수 4칸</small></h3><div class="table"><table class="stack"><thead><tr><th scope="col">칸 이름</th><th scope="col">구분</th><th scope="col">예시 값</th><th scope="col">적는 법</th></tr></thead><tbody><tr><th scope="row" data-l="칸 이름">합격차수</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">1</td><td data-l="적는 법">합격자 1, 그 외 0. 처음 올릴 때 2 이상은 거의 쓰지 않아요.</td></tr><tr><th scope="row" data-l="칸 이름">수험번호</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">26100001</td><td data-l="적는 법">학생마다 다르게, 2자리 이상</td></tr><tr><th scope="row" data-l="칸 이름">학생이름</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">김진학</td><td data-l="적는 법">한글 이름</td></tr><tr><th scope="row" data-l="칸 이름">학생주민등록번호</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">070101-3******</td><td data-l="적는 법">하이픈 포함 14자리</td></tr></tbody></table></div></div><div class="grp"><h3>3. 학생 상태 <small style="font-size:15px;font-weight:400;color:var(--muted)">필수 4칸</small></h3><div class="table"><table class="stack"><thead><tr><th scope="col">칸 이름</th><th scope="col">구분</th><th scope="col">예시 값</th><th scope="col">적는 법</th></tr></thead><tbody><tr><th scope="row" data-l="칸 이름">합격여부</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">1</td><td data-l="적는 법">합격 1, 그 외 0. 아래 학생 상태 표를 봐요.</td></tr><tr><th scope="row" data-l="칸 이름">사정제외여부</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">0</td><td data-l="적는 법">불합격과 충원등록포기는 1, 그 외 0</td></tr><tr><th scope="row" data-l="칸 이름">등록여부</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">0</td><td data-l="적는 법">처음 올릴 때는 0</td></tr><tr><th scope="row" data-l="칸 이름">환불여부</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">0</td><td data-l="적는 법">처음 올릴 때는 0</td></tr></tbody></table></div></div><div class="grp"><h3>4. 전형과 모집단위 <small style="font-size:15px;font-weight:400;color:var(--muted)">필수 4칸, 선택 7칸</small></h3><div class="table"><table class="stack"><thead><tr><th scope="col">칸 이름</th><th scope="col">구분</th><th scope="col">예시 값</th><th scope="col">적는 법</th></tr></thead><tbody><tr><th scope="row" data-l="칸 이름">전형코드</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">11</td><td data-l="적는 법">대학 고유 전형코드</td></tr><tr><th scope="row" data-l="칸 이름">전형명</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">일반전형</td><td data-l="적는 법">전형 이름</td></tr><tr><th scope="row" data-l="칸 이름">캠퍼스코드</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">1</td><td data-l="적는 법">캠퍼스명을 적었다면 코드도 적어요. 없으면 빈칸</td></tr><tr><th scope="row" data-l="칸 이름">캠퍼스명</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">서울캠퍼스</td><td data-l="적는 법">캠퍼스 이름</td></tr><tr><th scope="row" data-l="칸 이름">상위모집단위(대학)코드</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">111</td><td data-l="적는 법">이름을 적었다면 코드도 적어요. 없으면 빈칸</td></tr><tr><th scope="row" data-l="칸 이름">상위모집단위(대학)명</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">인문대학</td><td data-l="적는 법">단과대학 이름</td></tr><tr><th scope="row" data-l="칸 이름">모집단위코드</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">12</td><td data-l="적는 법">대학 고유 모집단위코드</td></tr><tr><th scope="row" data-l="칸 이름">모집단위명</th><td data-l="구분"><span class="kind r"><span aria-hidden="true">●</span>필수</span></td><td class="v" data-l="예시 값">국어국문학과</td><td data-l="적는 법">모집단위 이름</td></tr><tr><th scope="row" data-l="칸 이름">전공코드</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">A</td><td data-l="적는 법">이름을 적었다면 코드도 적어요. 없으면 빈칸</td></tr><tr><th scope="row" data-l="칸 이름">전공명</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">문예비평</td><td data-l="적는 법">전공 이름</td></tr><tr><th scope="row" data-l="칸 이름">학과주야구분</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">J</td><td data-l="적는 법">J 주간, Y 야간</td></tr></tbody></table></div></div><div class="grp"><h3>5. 충원 순위 <small style="font-size:15px;font-weight:400;color:var(--muted)">조건부 2칸</small></h3><div class="table"><table class="stack"><thead><tr><th scope="col">칸 이름</th><th scope="col">구분</th><th scope="col">예시 값</th><th scope="col">적는 법</th></tr></thead><tbody><tr><th scope="row" data-l="칸 이름">모집단위석차</th><td data-l="구분"><span class="kind c"><span aria-hidden="true">◐</span>조건부</span></td><td class="v" data-l="예시 값">1</td><td data-l="적는 법">충원을 쓰면 필수. 석차가 있어야 충원 선발 대상이 돼요.</td></tr><tr><th scope="row" data-l="칸 이름">예비순위</th><td data-l="구분"><span class="kind c"><span aria-hidden="true">◐</span>조건부</span></td><td class="v" data-l="예시 값">0</td><td data-l="적는 법">충원을 쓰면 필수. 예비합격자는 1 이상</td></tr></tbody></table></div></div><div class="grp"><h3>6. 등록·환불 계좌 <small style="font-size:15px;font-weight:400;color:var(--muted)">조건부 6칸</small></h3><div class="table"><table class="stack"><thead><tr><th scope="col">칸 이름</th><th scope="col">구분</th><th scope="col">예시 값</th><th scope="col">적는 법</th></tr></thead><tbody><tr><th scope="row" data-l="칸 이름">결제 가상계좌은행</th><td data-l="구분"><span class="kind c"><span aria-hidden="true">◐</span>조건부</span></td><td class="v" data-l="예시 값">04</td><td data-l="적는 법">등록을 쓰면 필수. 문서등록을 써도 필수</td></tr><tr><th scope="row" data-l="칸 이름">결제 가상계좌번호</th><td data-l="구분"><span class="kind c"><span aria-hidden="true">◐</span>조건부</span></td><td class="v" data-l="예시 값">(가상 계좌)</td><td data-l="적는 법">등록을 쓰면 필수. 문서등록을 써도 필수</td></tr><tr><th scope="row" data-l="칸 이름">환불 은행코드</th><td data-l="구분"><span class="kind c"><span aria-hidden="true">◐</span>조건부</span></td><td class="v" data-l="예시 값">(코드)</td><td data-l="적는 법">환불을 쓰면 필수. 문서등록이면 필요 없어요.</td></tr><tr><th scope="row" data-l="칸 이름">환불 은행이름</th><td data-l="구분"><span class="kind c"><span aria-hidden="true">◐</span>조건부</span></td><td class="v" data-l="예시 값">OO은행</td><td data-l="적는 법">환불을 쓰면 필수</td></tr><tr><th scope="row" data-l="칸 이름">환불 계좌번호</th><td data-l="구분"><span class="kind c"><span aria-hidden="true">◐</span>조건부</span></td><td class="v" data-l="예시 값">000-0000-0000</td><td data-l="적는 법">환불을 쓰면 필수. 하이픈 포함</td></tr><tr><th scope="row" data-l="칸 이름">환불 계좌예금주</th><td data-l="구분"><span class="kind c"><span aria-hidden="true">◐</span>조건부</span></td><td class="v" data-l="예시 값">김진학</td><td data-l="적는 법">환불을 쓰면 필수</td></tr></tbody></table></div></div><div class="grp"><h3>7. 연락처와 주소 <small style="font-size:15px;font-weight:400;color:var(--muted)">선택 11칸</small></h3><div class="table"><table class="stack"><thead><tr><th scope="col">칸 이름</th><th scope="col">구분</th><th scope="col">예시 값</th><th scope="col">적는 법</th></tr></thead><tbody><tr><th scope="row" data-l="칸 이름">학생Email</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">student@example.com</td><td data-l="적는 법">학생 이메일</td></tr><tr><th scope="row" data-l="칸 이름">학생집전화번호</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">02-000-0000</td><td data-l="적는 법">하이픈 포함</td></tr><tr><th scope="row" data-l="칸 이름">학생휴대폰번호</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">010-0000-0000</td><td data-l="적는 법">하이픈 포함</td></tr><tr><th scope="row" data-l="칸 이름">학생우편번호</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">00000</td><td data-l="적는 법">우편번호</td></tr><tr><th scope="row" data-l="칸 이름">학생집주소1</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">서울시 종로구</td><td data-l="적는 법">우편번호 기준 앞 주소</td></tr><tr><th scope="row" data-l="칸 이름">학생집주소(세부주소)</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">101동 101호</td><td data-l="적는 법">나머지 주소</td></tr><tr><th scope="row" data-l="칸 이름">고교코드</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">(NEIS 코드)</td><td data-l="적는 법">나이스 고교코드</td></tr><tr><th scope="row" data-l="칸 이름">졸업년도</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">2026</td><td data-l="적는 법">고교 졸업년도</td></tr><tr><th scope="row" data-l="칸 이름">부모님성함</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">(가상 이름)</td><td data-l="적는 법">보호자 이름</td></tr><tr><th scope="row" data-l="칸 이름">추가연락처1</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">010-0000-0000</td><td data-l="적는 법">안내 문자(SMS)가 이 번호로 가요. 학생 본인 번호인지 확인해요.</td></tr><tr><th scope="row" data-l="칸 이름">추가연락처2</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">010-0000-0000</td><td data-l="적는 법">하이픈 포함</td></tr></tbody></table></div></div><div class="grp"><h3>8. 고사, 장학, 등록금 <small style="font-size:15px;font-weight:400;color:var(--muted)">선택 14칸</small></h3><div class="table"><table class="stack"><thead><tr><th scope="col">칸 이름</th><th scope="col">구분</th><th scope="col">예시 값</th><th scope="col">적는 법</th></tr></thead><tbody><tr><th scope="row" data-l="칸 이름">고사구분</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">면접</td><td data-l="적는 법">고사 발표에 보일 구분 이름</td></tr><tr><th scope="row" data-l="칸 이름">고사건물</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">학생회관</td><td data-l="적는 법">고사 건물</td></tr><tr><th scope="row" data-l="칸 이름">고사대기실</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">101호</td><td data-l="적는 법">대기실</td></tr><tr><th scope="row" data-l="칸 이름">고사일</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">2026-12-31</td><td data-l="적는 법">연-월-일 모양</td></tr><tr><th scope="row" data-l="칸 이름">입실시간</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">09:00</td><td data-l="적는 법">시:분 모양</td></tr><tr><th scope="row" data-l="칸 이름">링크</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">https://…</td><td data-l="적는 법">고사 장소 안내 링크</td></tr><tr><th scope="row" data-l="칸 이름">장학금명</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">학과수석</td><td data-l="적는 법">장학금 이름</td></tr><tr><th scope="row" data-l="칸 이름">입학금*</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">500000</td><td data-l="적는 법">* 필수금. 금액은 숫자만</td></tr><tr><th scope="row" data-l="칸 이름">등록금*</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">4000000</td><td data-l="적는 법">* 필수금</td></tr><tr><th scope="row" data-l="칸 이름">총학생회비</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">10000</td><td data-l="적는 법">기호 없음 = 선택금</td></tr><tr><th scope="row" data-l="칸 이름">교지비</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">10000</td><td data-l="적는 법">기호 없음 = 선택금</td></tr><tr><th scope="row" data-l="칸 이름">OT비</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">100000</td><td data-l="적는 법">기호 없음 = 선택금</td></tr><tr><th scope="row" data-l="칸 이름">예치금$</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">0</td><td data-l="적는 법">$ 기납부금(이미 낸 금액)</td></tr><tr><th scope="row" data-l="칸 이름">장학금#</th><td data-l="구분"><span class="kind o"><span aria-hidden="true">○</span>선택</span></td><td class="v" data-l="예시 값">4000000</td><td data-l="적는 법"># 장학금</td></tr></tbody></table></div></div>
+      </div>
+      <div class="sec" id="data-status">
+        <h2>학생 상태는 0과 1의 조합</h2>
+        <p>합격여부와 사정제외여부 두 칸을 함께 보고, 예비합격은 예비순위로 구분해요.</p>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">학생 상태</th><th scope="col" class="c">합격여부</th><th scope="col" class="c">사정제외여부</th><th scope="col" class="c">예비순위</th><th scope="col" class="c">합격차수</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="학생 상태">합격</th><td class="c" data-l="합격여부">1</td><td class="c" data-l="사정제외">0</td><td class="c" data-l="예비순위">빈칸 또는 0</td><td class="c" data-l="합격차수">1</td></tr>
+              <tr><th scope="row" data-l="학생 상태">예비합격</th><td class="c" data-l="합격여부">0</td><td class="c" data-l="사정제외">0</td><td class="c" data-l="예비순위">1 이상</td><td class="c" data-l="합격차수">0</td></tr>
+              <tr><th scope="row" data-l="학생 상태">불합격</th><td class="c" data-l="합격여부">0</td><td class="c" data-l="사정제외">1</td><td class="c" data-l="예비순위">빈칸 또는 0</td><td class="c" data-l="합격차수">0</td></tr>
+              <tr><th scope="row" data-l="학생 상태">충원등록포기</th><td class="c" data-l="합격여부">0</td><td class="c" data-l="사정제외">1</td><td class="c" data-l="예비순위">[확인 필요]</td><td class="c" data-l="합격차수">[확인 필요]</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table"><table class="stack"><caption>등록·환불 상태</caption><thead><tr><th scope="col">상태</th><th scope="col" class="c">등록여부</th><th scope="col" class="c">환불여부</th></tr></thead><tbody><tr><th scope="row" data-l="상태">미결제</th><td class="c" data-l="등록여부">0</td><td class="c" data-l="환불여부">0</td></tr><tr><th scope="row" data-l="상태">결제</th><td class="c" data-l="등록여부">1</td><td class="c" data-l="환불여부">0</td></tr><tr><th scope="row" data-l="상태">환불</th><td class="c" data-l="등록여부">1</td><td class="c" data-l="환불여부">1</td></tr></tbody></table></div>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>처음 올릴 때 등록여부와 환불여부는 모두 0</b><p>발표 뒤 결제와 환불 상태는 시스템이 알아서 바꿔요. 결제는 등록여부 1, 환불은 등록여부 1과 환불여부 1이에요.</p></div>
+      </div>
+      <div class="sec" id="data-rules">
+        <h2>자주 틀리는 규칙</h2>
+        <ul class="list">
+          <li><b>수험번호는 학생의 이름표예요.</b> 학생마다 겹치지 않게 적어요. 수험번호를 바꿔 다시 올리면 기존 학생이 고쳐지지 않고 새 학생이 한 명 더 생겨요.</li>
+          <li><b>코드와 이름은 짝으로 적어요.</b> 캠퍼스, 모집단위, 전공은 이름을 적었다면 코드도 꼭 적고, 코드 하나에 이름 하나만 연결해요.</li>
+          <li><b>하이픈을 넣는 칸이 있어요.</b> 주민등록번호(14자리), 전화번호, 휴대폰, 환불 계좌번호</li>
+          <li><b>군코드는 0~9 한 자리 숫자예요.</b> 보통 수시 0, 정시 가군 1, 나군 2, 다군 3</li>
+          <li><b>등록금 칸은 제목 뒤 기호로 구분해요.</b> 자세한 내용은 <a href="#data-money">등록금 기호</a>를 봐요.</li>
+          <li><b>안내 문자는 추가연락처1로 가요.</b> 학생 본인 번호가 맞는지 확인해요.</li>
+        </ul>
+        <div class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><b><span class="tag">고칠 수 없음</span>한 번 올리면 바뀌지 않는 칸</b><p>모집시기, 군, 수험번호, 이름, 주민등록번호, 전형, 캠퍼스, 모집단위, 전공은 다시 올려도 바뀌지 않아요. [SheetExample]에서 빨간색 "불가"로 표시된 칸이에요.</p></div>
+      </div>
+      <div class="sec" id="data-money">
+        <h2>등록금 항목은 이름 뒤 기호로 구분해요</h2>
+        <p>장학금명 다음 칸부터 등록금 항목을 오른쪽으로 원하는 만큼 붙여요. 칸 제목에는 실제 항목 이름을 쓰고, 금액은 숫자만 적어요. 예) 350만 원은 3500000.</p>
+        <ul class="sym">
+          <li><b class="k">*</b><b>필수금</b><p>입학금*, 등록금*처럼 꼭 내야 하는 금액</p></li>
+          <li><b class="k">기호 없음</b><b>선택금</b><p>총학생회비처럼 지원자가 고를 수 있는 금액</p></li>
+          <li><b class="k">$</b><b>기납부금</b><p>예치금$처럼 이미 낸 금액</p></li>
+          <li><b class="k">#</b><b>장학금</b><p>장학금#처럼 깎아 주는 금액</p></li>
+        </ul>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/14-acb23a29ca6d47899ec870a94229496a" target="_blank" rel="noopener">장학 (기본데이터 구분 코드)</a></p>
+      </div>
+      <div class="sec" id="data-fix">
+        <h2>올린 뒤 고쳐야 할 때</h2>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">상황</th><th scope="col">방법</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="상황">최초 발표 전, 고칠 수 있는 칸</th><td data-l="방법">파일을 고쳐 다시 업로드해요. 고칠 수 있는 칸은 새 값으로 덮어써져요.</td></tr>
+              <tr><th scope="row" data-l="상황">최초 발표 전, "불가" 칸</th><td data-l="방법">학생데이터 삭제 뒤 다시 업로드해요. 삭제는 Master 계정만 할 수 있고, 발표범위가 초기화되니 다시 설정해요.</td></tr>
+              <tr><th scope="row" data-l="상황">최초 발표 후</th><td data-l="방법">학생데이터를 삭제하지 않아요. 담당 운영자에게 문의하거나 수정요청게시판에 남겨요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>장학금을 넣는 방법은 세 가지</b><p>고지서에 장학금 합계만 보이면 기본데이터의 # 칸으로, 교내·교외·국가 장학 세부 내역이 필요하면 추가데이터 업로드의 명단으로, 몇 명만 고치면 등록 관리 › 장학 관리에서 개별로 처리해요. 명단 업로드와 개별 처리는 섞지 않아요.</p></div>
+      <p class="dz"><span class="tag">되돌릴 수 없음</span><span><b>학생데이터 삭제</b>는 지원자 데이터와 기록을 모두 지우고 복구할 수 없어요. 최초 발표 전에만 쓰고, 추가데이터의 <b>데이터삭제</b>도 먼저 엑셀로 보관해요. <a href="#danger">전체 목록</a></span></p>
+      </div>
+      <div class="sec" id="data-check">
+        <h2>올리기 전 확인</h2>
+        <ul class="check" data-store="data-check">
+          <li><label><input type="checkbox"><span>필수 16칸이 모든 학생 줄에 빠짐없이 채워졌어요.</span></label></li>
+          <li><label><input type="checkbox"><span>수험번호가 학생마다 다르고, 지난번에 올린 번호와 같아요.</span></label></li>
+          <li><label><input type="checkbox"><span>합격, 예비, 불합격 조합이 위 표와 맞고, 예비합격자에게 예비순위가 있어요.</span></label></li>
+          <li><label><input type="checkbox"><span>첫 업로드라면 등록여부, 환불여부가 전부 0이에요.</span></label></li>
+          <li><label><input type="checkbox"><span>코드와 이름이 짝으로 들어갔고, 주민번호와 전화번호에 하이픈이 있어요.</span></label></li>
+          <li><label><input type="checkbox"><span>충원, 등록, 환불을 쓴다면 석차, 예비순위, 계좌 칸을 채웠어요.</span></label></li>
+        </ul>
+        <div class="check-foot"><span class="count" aria-live="polite"></span><button class="linkbtn reset" type="button">체크 모두 지우기</button></div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/7-12b89c2a1a21411682faf13f77a1a2f1" target="_blank" rel="noopener">7장 데이터 관리</a><a href="https://app.notion.com/p/jinhakapply/14-acb23a29ca6d47899ec870a94229496a" target="_blank" rel="noopener">14장 장학</a></p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="이전 다음 페이지"></nav>
+  </div>
+</section>
+
+<!-- ===================== 발표·등록·환불 ===================== -->
+<section class="page" id="setup" data-title="발표·등록·환불 설정">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#start">처음 화면</a> › 발표·등록·환불</p>
+      <h1 tabindex="-1">지원자가 보는 페이지 세 개를 만들어요</h1>
+      <p class="lead">합격자 발표, 등록, 환불(포기) 페이지는 오른쪽에서 설정하면 왼쪽 미리보기에 바로 반영돼요. 탭마다 저장을 눌러야 적용돼요.</p>
+      <nav class="onpage" aria-label="이 페이지 목차"></nav>
+    </div>
+    <div class="body">
+      <div class="sec" id="setup-sms">
+        <h2>먼저, SMS 발신번호</h2>
+        <p class="path">메뉴 <b>서비스 운영 관리 › SMS 번호 관리</b></p>
+        <ol class="steps">
+          <li><b>서류 준비</b>양식을 내려받고, 통신사에서 통신서비스 이용증명원을 발급받아요. (KT 원부증명서, LG U+ 서비스 가입 확인서, SKT 이용계약 등록사항 증명서)</li>
+          <li><b>등록 신청</b>서류를 PDF 또는 ZIP(10MB 이하)으로 첨부하고 발신번호를 넣어 신청해요. 한 번에 5개까지 넣을 수 있어요.</li>
+          <li><b>대표번호 지정</b>승인까지 약 1주 걸려요. 상태가 "등록 완료"가 되면 주로 쓸 번호를 대표번호로 지정해요.</li>
+        </ol>
+        <div class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><b>발신번호가 비어 있으면 문자가 안 가요</b><p>등록페이지 STEP7, 환불페이지 STEP6의 SMS 탭에서 항목마다 발신번호를 골라야 해요.</p></div>
+      </div>
+
+      <div class="sec" id="setup-notice">
+        <h2>합격자 발표 페이지</h2>
+        <p class="path">메뉴 <b>발표 관리 › 합격자발표 설정</b></p>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">단계</th><th scope="col">할 일</th><th scope="col">놓치기 쉬운 점</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="단계">STEP1 발표 목록</th><td data-l="할 일">발표추가로 발표를 만들거나, 전년도 발표를 골라요.</td><td data-l="주의">추가 차수 발표는 마감처리 때 자동으로 생겨서 미리 만들 필요가 없어요.</td></tr>
+              <tr><th scope="row" data-l="단계">STEP2 기초·레이아웃</th><td data-l="할 일">제목, 차수, 발표기간(실제), 발표범위, 디자인, 안내 문구</td><td data-l="주의">발표범위를 고르지 않으면 발표가 진행되지 않아요. 기본데이터를 삭제하고 다시 올리면 범위가 초기화돼요.</td></tr>
+              <tr><th scope="row" data-l="단계">STEP3 로그인</th><td data-l="할 일">로그인 방법 세 가지 중 하나(수험번호와 성명, 수험번호와 생년월일, 셋 다), 항목 순서와 문구</td><td data-l="주의">중복 로그인 설정을 켜면 지원자가 중복지원한 전형을 한 번에 봐요.</td></tr>
+              <tr><th scope="row" data-l="단계">STEP4 결과 화면</th><td data-l="할 일">지원자 상태별 문구와 버튼(합격증, 고지서, 등록 페이지 연결 등)</td><td data-l="주의">상태 다섯 가지를 모두 채워야 해요. 비워 둔 상태의 지원자는 빈 화면을 봐요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="setup-area">결과 화면의 영역과 변수</h3>
+        <ul class="list">
+          <li><b>공통영역</b>은 모든 지원자, <b>영역추가</b>는 특정 전형·모집단위, <b>개인영역</b>은 특정 지원자에게 보여요. 겹치면 개인, 추가, 공통 순으로 적용돼요.</li>
+          <li>개인영역과 영역추가는 적용만 누르고 아래 저장을 누르지 않으면 반영되지 않아요.</li>
+          <li>문구에 <span class="var">{StuName}</span>, <span class="var">{SelectionName}</span>, <span class="var">{MajorName}</span> 같은 변수를 넣으면 지원자마다 값이 바뀌어 보여요.</li>
+          <li>충원을 하면 예비 안내에 <span class="var">{CalculateSpareRank}</span>(계산된 예비순위)를 써요. <span class="var">{SpareRank}</span>는 처음 순위가 그대로 보여요. 그룹(계열) 충원을 하는 학교는 계산된 예비순위를 쓸 수 없어요.</li>
+        </ul>
+        <h3 id="setup-link">학교 홈페이지에 거는 링크</h3>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">주소</th><th scope="col">지원자가 처음 보는 화면</th><th scope="col">장점</th><th scope="col">주의</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="주소">STEP2 주소 <span class="badge blue">권장</span></th><td data-l="첫 화면">발표 목록</td><td data-l="장점">차수가 늘어도 목록에 자동으로 추가돼 링크를 바꿀 필요가 없어요.</td><td data-l="주의">목록에서 한 번 더 눌러야 해요.</td></tr>
+              <tr><th scope="row" data-l="주소">STEP3 주소</th><td data-l="첫 화면">로그인 화면</td><td data-l="장점">누르는 횟수가 줄어요.</td><td data-l="주의">새 발표마다 링크를 바꿔야 해요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>발표가 여러 개라면 서비스 운영 관리 › 팝업페이지 관리에서 여러 발표 링크를 버튼으로 모은 안내 페이지를 만들 수 있어요.</p>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/4-2fddf0a8704843d288a76d0302ed48a3" target="_blank" rel="noopener">4장 발표 관리</a></p>
+      <p class="dz"><span class="tag">되돌릴 수 없음</span><span><b>발표 삭제</b>, STEP4 <b>영역 삭제</b>, <b>주소 재발급</b>은 되돌릴 수 없어요. 주소를 재발급하면 기존 링크가 바로 막히니 학교 홈페이지 링크도 함께 바꿔요. <a href="#danger">전체 목록</a></span></p>
+      </div>
+
+      <div class="sec" id="setup-reg">
+        <h2>등록 페이지</h2>
+        <p class="path">메뉴 <b>등록 관리 › 등록페이지 화면 설정</b></p>
+        <p>등록 방식은 두 가지예요. 학교가 쓰는 방식을 골라 보세요.</p>
+        <div class="tabs" data-tabs>
+          <div class="seg" role="tablist" aria-label="등록 방식">
+            <button role="tab" type="button" id="t-doc" aria-controls="p-doc" aria-selected="true">문서등록</button>
+            <button role="tab" type="button" id="t-pay" aria-controls="p-pay" aria-selected="false" tabindex="-1">예치금·본등록</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="p-doc" aria-labelledby="t-doc" tabindex="0">
+            <p>금액 없이 등록 의사만 받는 방식이에요. 주로 수시에 써요.</p>
+            <ol class="steps"><li><b>발표 조회</b></li><li><b>안내사항 확인</b></li><li><b>문서등록 버튼</b></li><li><b>로그인·본인인증</b></li><li><b>등록 의사 표시, 완료</b></li></ol>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="p-pay" aria-labelledby="t-pay" tabindex="0" hidden>
+            <p>가상계좌로 금액을 받는 방식이에요.</p>
+            <ol class="steps"><li><b>발표 조회</b></li><li><b>안내사항 확인</b></li><li><b>고지서 출력</b></li><li><b>가상계좌 확인</b></li><li><b>입금, 완료</b></li></ol>
+          </div>
+        </div>
+        <h3>탭 설정</h3>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">탭</th><th scope="col">설정할 것</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="탭">1 안내사항</th><td data-l="설정">기간 표시, 브라우저 제목, 로고</td></tr>
+              <tr><th scope="row" data-l="탭">2 로그인</th><td data-l="설정">로그인 방법, 수험번호 찾기 링크, 유의사항. 등록 기간은 차수 및 기간 설정 값이 보여요.</td></tr>
+              <tr><th scope="row" data-l="탭">3 본인인증</th><td data-l="설정">사용 여부, SMS 또는 이메일 발송. 학생휴대폰번호, 추가연락처1, 이메일로 가요.</td></tr>
+              <tr><th scope="row" data-l="탭">4 선택금액</th><td data-l="설정">학생회비 같은 선택금 납부 여부와 표시 형태</td></tr>
+              <tr><th scope="row" data-l="탭">5 정보확인</th><td data-l="설정">대상자 정보, 금액 정보, 계좌번호 형식, 버튼</td></tr>
+              <tr><th scope="row" data-l="탭">6 등록확인</th><td data-l="설정">납부 뒤 화면, 영수증 출력 버튼</td></tr>
+              <tr><th scope="row" data-l="탭">7 SMS발송</th><td data-l="설정">항목마다 발신번호 선택. 본인인증 문구만 고칠 수 있고, 장학결제·문서등록·가상계좌 안내는 알림톡 고정 문구예요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>미등록을 줄이는 방법</b><p>등록 마감 전날과 당일에 등록 관리 › 실패자 조회에서 결제 실패 내역을 보고 해당 지원자에게 연락해요. 학교가 따로 받은 납부(방문 납부 등)는 수동등록 업로드로 반영해요.</p></div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/5-03c5405fb8cc4d7b9fea68da73ec7497" target="_blank" rel="noopener">5장 등록 관리</a><a href="https://app.notion.com/p/jinhakapply/13-693aa862f2704a269371ab522d995818" target="_blank" rel="noopener">13장 등록환불</a></p>
+      <p class="dz"><span class="tag">되돌릴 수 없음</span><span><b>초기화</b>(화면 설정, 팝업 설정)는 문구를 기본값으로 돌려요. 필요한 문구는 먼저 복사해 둬요. <b>실패목록 초기화</b> 전에는 엑셀저장을 해요. <a href="#danger">전체 목록</a></span></p>
+      </div>
+
+      <div class="sec" id="setup-refund">
+        <h2>환불(포기) 페이지와 처리</h2>
+        <p class="path">메뉴 <b>환불 관리 › 환불(포기)페이지 화면설정</b></p>
+        <p>탭 6개(안내사항, 로그인, 본인인증, 환불사유등록, 환불확인, SMS발송)를 등록 페이지와 같은 방식으로 설정해요. 환불사유등록 탭에서 사유 16개의 사용 여부와 순서를 정해요.</p>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>안내문에 꼭 넣을 문장</b><p>환불(포기)을 신청한 시점부터 불합격 처리되고, 취소하거나 바꿀 수 없어요.</p></div>
+        <h3>학교가 처리하는 순서</h3>
+        <ol class="steps">
+          <li><b>신청자 조회</b>목록을 엑셀저장해 재무 부서와 공유해요.</li>
+          <li><b>승인</b>승인할 지원자를 골라 환불자 선택승인처리를 눌러요.</li>
+          <li><b>완료</b>예치금·등록금은 실제로 송금한 뒤, 문서등록은 승인 뒤 승인자 조회에서 환불자 선택완료처리를 눌러요. 지원자에게 알림톡이 가요.</li>
+          <li><b>보관</b>완료자 조회에서 최종 확인하고 신청서를 일괄 출력해 보관해요.</li>
+        </ol>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>완료 처리를 잘못했다면</b><p>완료자 조회에서 수험번호 › 등록포기정보 탭 › 환불완료취소를 누르면 승인자 상태로 돌아가요.</p></div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/6-43912cb771c34ec18864b4121a88d48c" target="_blank" rel="noopener">6장 환불 관리</a></p>
+      <p class="dz"><span class="tag">되돌릴 수 없음</span><span><b>환불자 선택승인처리</b>와 <b>선택완료처리</b>를 누르면 지원자에게 알림톡이 바로 가요. 재무 부서와 대상자를 확정한 뒤 눌러요. <a href="#danger">전체 목록</a></span></p>
+      </div>
+
+      <div class="sec" id="setup-period">
+        <h2>차수와 기간</h2>
+        <p class="path">메뉴 <b>서비스 운영 관리 › 차수 및 기간 설정</b></p>
+        <ul class="list">
+          <li>차수별 등록(결제) 기간과 환불(포기) 기간을 넣어요.</li>
+          <li>기간은 <b>실제 납부</b>(실제로 결제되는 시간)와 <b>페이지 출력</b>(화면에만 보이는 시간)으로 나뉘어요.</li>
+          <li>다음 차수는 직접 만들지 않아요. 마감처리를 하면 자동으로 생겨요. 자세한 내용은 <a href="#close">마감과 충원</a>에 있어요.</li>
+        </ul>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/8-781b29f10a6e4380b3cc4a519be69a4b" target="_blank" rel="noopener">8장 서비스 운영 관리</a></p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="이전 다음 페이지"></nav>
+  </div>
+</section>
+
+<!-- ===================== 마감과 충원 ===================== -->
+<section class="page" id="close" data-title="마감과 충원">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#start">처음 화면</a> › 마감과 충원</p>
+      <h1 tabindex="-1">차수 마감부터 추가 합격자 확인까지</h1>
+      <p class="lead">학교에서 가장 많이 묻는 절차예요. 등록기간이 끝나면 차수를 마감하고, 미등록·환불로 생긴 빈자리를 충원(녹취) 시스템에서 채운 뒤 PIMS로 보내요. 충원이 끝날 때까지 반복해요.</p>
+      <nav class="onpage" aria-label="이 페이지 목차"></nav>
+    </div>
+    <div class="body">
+      <div class="sec" id="close-flow">
+        <h2>한 차수의 흐름</h2>
+        <ol class="steps">
+          <li><b>마감 전 확인</b>등록자, 미등록자, 환불자를 확인하고 환불 승인자 상태를 정리해요.</li>
+          <li><b>마감처리</b>PIMS 차수 및 기간 설정에서 마감하고 다음 차수 기간을 넣어요.</li>
+          <li><b>충원</b>충원(녹취) 시스템에서 웹 일괄 또는 전화로 선발하고 내보내요.</li>
+          <li><b>전송 뒤 확인</b>발표시간, 합격증·고지서, 예비순위 문구를 봐요.</li>
+        </ol>
+      </div>
+      <div class="sec" id="close-do">
+        <h2>등록 마감처리</h2>
+        <p class="path">메뉴 <b>서비스 운영 관리 › 차수 및 기간 설정 › 마감처리</b></p>
+        <ol class="steps">
+          <li><b>모집구분 고르기</b>왼쪽 위에서 해당 모집구분을 골라요.</li>
+          <li><b>인원 확인</b>등록자, 미등록자, 환불자를 반드시 확인해요.</li>
+          <li><b>환불 승인자 정리</b>환불이 승인된 지원자는 상태를 '합격자'에서 '불합격'으로 바꿔요.</li>
+          <li><b>마감처리</b>실제 납부 기간이 끝나면 버튼이 마감처리로 바뀌어요. 누른 뒤 마감처리 시작을 눌러요.</li>
+          <li><b>다음 차수 기간 넣기</b>다음 차수의 발표, 등록, 환불 기간을 넣어요. 마감이 끝나면 추가1차가 생기고, 발표 목록과 합격차수기준통계에도 추가돼요.</li>
+        </ol>
+        <div class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><b><span class="tag">되돌리기 어려움</span>마감처리는 차수를 확정해요</b><p>마감완료 버튼으로 이전 상태로 돌릴 수는 있지만, 되돌리기 전에 꼭 담당 운영자와 협의해요.</p></div>
+        <h3 id="close-status">마감할 때 지원자 상태는 이렇게 바뀌어요</h3>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">마감 시점 상태</th><th scope="col">다음 차수에서</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="마감 때">합격, 미등록</th><td data-l="다음 차수">불합격</td></tr>
+              <tr><th scope="row" data-l="마감 때">환불 신청</th><td data-l="다음 차수"><b>합격자로 남아요</b></td></tr>
+              <tr><th scope="row" data-l="마감 때">환불 승인</th><td data-l="다음 차수">불합격</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><b>환불 신청 상태로 남겨 두지 않아요</b><p>신청 상태인 지원자는 다음 차수에서 합격자로 처리돼요. 승인이 끝난 지원자는 마감 전에 상태를 정리해요. 등록 기간 안에 결제하지 않은 합격자를 미리 불합격으로 바꾸려면 서비스 운영 관리 › 미결제자 불합격 처리를 쓰는데, 실행 전 목록을 엑셀로 받아 학교 안에서 확인해요.</p></div>
+      </div>
+      <div class="sec" id="close-refund">
+        <h2>환불 기간 이어 붙이기</h2>
+        <p>마감할 때 다음 차수의 환불 기간도 함께 정해요. 학교가 환불 차수를 나눠 운영하는지에 따라 방법이 달라요.</p>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">운영 방식</th><th scope="col">설정 방법</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="운영 방식">환불 차수를 나눠요</th><td data-l="설정 방법">다음 차수 환불 시작을 이전 차수 환불 마감과 같은 시각으로 맞춰요. 예) 이전 차수 ~ 01-01 16:00, 다음 차수 01-01 16:00 ~. 사이가 비면 그 시간에는 환불 접수가 안 돼요.</td></tr>
+              <tr><th scope="row" data-l="운영 방식">환불 차수를 나누지 않아요</th><td data-l="설정 방법">마감 때 자동으로 생기는 다음 환불 차수를 삭제해요. 이때 환불 현황은 왼쪽 위 최초 차수 통계에서만 볼 수 있어요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>일부러 공백을 두는 경우</b><p>낮에는 충원 합격 안내 전화(09:00~18:00), 저녁에는 등록(18:00~21:00)처럼 학교 일정에 맞춰 차수 사이를 비워 둘 수도 있어요.</p></div>
+      </div>
+      <div class="sec" id="close-link">
+        <h2>충원 준비: PIMS 데이터 연동</h2>
+        <p class="path">메뉴 <b>충원(녹취) 시스템 › 기준정보 관리 › PIMS 데이터 연동</b></p>
+        <ol class="steps">
+          <li><b>항목 고르기</b>모집단위정원과 지원자정보를 각각 골라요.</li>
+          <li><b>초기화 후 등록</b>해당 모집구분을 고르고 초기화 후 등록을 눌러요.</li>
+        </ol>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>모집구분마다 처음 한 번만</b><p>데이터 연동은 최초 1회예요. 다음 차수부터는 등록·환불 가져오기로 상태만 맞춰요.</p></div>
+      <p class="dz"><span class="tag">되돌릴 수 없음</span><span><b>초기화 후 등록</b>은 그 모집시기의 기존 충원 데이터를 모두 지우고 다시 올려요. 일부만 더하려면 추가등록을 써요. <a href="#danger">전체 목록</a></span></p>
+      </div>
+      <div class="sec" id="close-pick">
+        <h2>웹 일괄 충원과 전화 충원</h2>
+        <p>학교가 쓰는 방식을 골라 보세요.</p>
+        <div class="tabs" data-tabs>
+          <div class="seg" role="tablist" aria-label="충원 방식">
+            <button role="tab" type="button" id="t-web" aria-controls="p-web" aria-selected="true">웹 일괄 충원</button>
+            <button role="tab" type="button" id="t-tel" aria-controls="p-tel" aria-selected="false" tabindex="-1">전화 충원</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="p-web" aria-labelledby="t-web" tabindex="0">
+            <p>관리자가 웹에서 한꺼번에 선발해요. PC와 충원(녹취) 시스템만 있으면 돼요.</p>
+            <ol class="steps">
+              <li><b>환경설정</b>관리자 일괄충원과 리얼서버를 고르고 설정내용 적용을 눌러요. 충원 중에는 환경설정을 바꾸지 않아요.</li>
+              <li><b>등록·환불 가져오기</b>관리자 기능 › 등록/환불 가져오기에서 모집구분을 조회하고 명단을 확인한 뒤 가져와요. 조회가 안 되면 기준정보 관리 › 모집시기 관리에 서비스아이디를 넣어요.</li>
+              <li><b>모집인원 수정</b>기준정보 관리 › 모집인원 수정에서 필요하면 인원을 바꿔요. 예) 정시 충원 중 수시 환불자가 생기면 그만큼 정시 인원을 늘려요. 메모를 남기면 기록이 남아요.</li>
+              <li><b>그룹(계열) 충원선발</b>그룹(계열) 충원을 하는 학교만 해요. 그룹(계열) 등록 뒤 그룹과 합격차수를 골라 선발해요.</li>
+              <li><b>충원현황 통계</b>조회 및 출력 › 충원현황 통계에서 전형·모집단위별 인원을 확인해요.</li>
+              <li><b>일괄 추가선발</b>관리자 기능 › 일괄 추가선발에서 모집구분을 조회하고, 선발 합격차수(최종 합격차수의 다음 차수)를 고른 뒤 추가 선발 가능 인원을 확인하고 아래 버튼 1), 2), 3)을 순서대로 눌러요.</li>
+              <li><b>추가 선발자 내보내기</b>전송할 합격차수는 마지막 차수를 고르고, 추가 합격자 수와 추가 미등록자 수가 같은지 확인한 뒤 내보내기를 눌러요. 지원자는 '등록예정' 상태로 PIMS에 넘어가요.</li>
+            </ol>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="p-tel" aria-labelledby="t-tel" tabindex="0" hidden>
+            <p>상담자가 석차 순으로 전화하며 선발해요. 상담자 PC마다 녹취장비와 프로그램이 필요해요. 준비 방법은 <a href="#chungwon">충원(녹취) 시스템</a>에 있어요.</p>
+            <ol class="steps">
+              <li><b>환경설정</b>상담자 자동충원과 리얼서버를 고르고 설정내용 적용을 눌러요.</li>
+              <li><b>등록·환불 가져오기</b>웹 일괄 충원과 같아요.</li>
+              <li><b>모집인원 수정</b>웹 일괄 충원과 같아요.</li>
+              <li><b>충원현황 통계</b>웹 일괄 충원과 같아요.</li>
+              <li><b>전화 충원 통보</b>상담자가 학과별 또는 그룹(계열)별 전화 충원 통보 화면에서 진행해요.</li>
+              <li><b>내보내기 전 확인</b>충원현황 통계에서 추가 선발 인원, 추가 합격자, 불합격자 수를 확인하고, 지원자 상태 체크를 꼭 확인한 뒤 내보내요.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/12-e60fe440b54349e2bac4ce4673dc62df" target="_blank" rel="noopener">12장 마감 및 충원 처리</a></p>
+      <p class="dz"><span class="tag">되돌릴 수 없음</span><span><b>내보내기</b>를 누르면 PIMS 상태가 예비에서 합격으로 바뀌어요. 전송 차수, 기간, 추가 합격자 수를 확인한 뒤 눌러요. <a href="#danger">전체 목록</a></span></p>
+      </div>
+      <div class="sec" id="close-after">
+        <h2>추가 합격자를 보낸 뒤 확인할 세 가지</h2>
+        <ul class="check" data-store="close-after">
+          <li><label><input type="checkbox"><span><b>발표시간</b>: 발표 관리 › 합격자발표 설정 › 추가 차수 발표의 기간이 맞아요.</span></label></li>
+          <li><label><input type="checkbox"><span><b>출력물</b>: 왼쪽 위 차수를 추가 차수로 바꾸고 추가 합격자의 합격증과 고지서를 확인했어요.</span></label></li>
+          <li><label><input type="checkbox"><span><b>예비순위 문구</b>: 추가 차수 발표의 공통영역 예비대상 탭 문구를 아래 표에 맞게 고쳤어요.</span></label></li>
+        </ul>
+        <div class="check-foot"><span class="count" aria-live="polite"></span><button class="linkbtn reset" type="button">체크 모두 지우기</button></div>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">발표</th><th scope="col">예비순위 변수</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="발표">최초 발표</th><td data-l="변수"><span class="var">{SpareRank}</span></td></tr>
+              <tr><th scope="row" data-l="발표">추가 차수 발표</th><td data-l="변수"><span class="var">{CalculateSpareRank}</span> 계산된 예비순위</td></tr>
+              <tr><th scope="row" data-l="발표">그룹(계열) 충원</th><td data-l="변수"><span class="var">{SpareRank}</span>. 자세한 내용은 담당 운영자에게 확인해요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <nav class="pager" aria-label="이전 다음 페이지"></nav>
+  </div>
+</section>
+
+<!-- ===================== 충원(녹취) 시스템 ===================== -->
+<section class="page" id="chungwon" data-title="충원(녹취) 시스템">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#start">처음 화면</a> › 충원 시스템</p>
+      <h1 tabindex="-1">전화 충원을 위한 준비와 역할 나누기</h1>
+      <p class="lead">충원(녹취) 관리시스템은 Windows 프로그램이에요. 결원만큼 예비 지원자에게 전화로 합격을 알리고 통화를 녹취해요. PIMS와 연동하면 등록·환불 상태를 받아 바로 충원하고, 결과를 PIMS로 보내요.</p>
+      <nav class="onpage" aria-label="이 페이지 목차"></nav>
+    </div>
+    <div class="body">
+      <div class="sec" id="cw-role">
+        <h2>관리자와 상담자가 하는 일</h2>
+        <div class="tabs" data-tabs>
+          <div class="seg" role="tablist" aria-label="역할">
+            <button role="tab" type="button" id="t-adm" aria-controls="p-adm" aria-selected="true">관리자</button>
+            <button role="tab" type="button" id="t-cns" aria-controls="p-cns" aria-selected="false" tabindex="-1">상담자</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="p-adm" aria-labelledby="t-adm" tabindex="0">
+            <p>입학처 충원 담당이에요.</p>
+            <ul class="list">
+              <li>기초자료 등록: 모집인원, 지원자정보(PIMS 연동이면 불러오기)</li>
+              <li>그룹(계열) 등록, 환경설정, 상담자 등록과 모집단위 배정</li>
+              <li>일괄충원 방식이면 충원 대상자 먼저 선발</li>
+              <li>차수 마감, 결과를 PIMS로 내보내기, 다음 차수 등록·환불 가져오기</li>
+            </ul>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="p-cns" aria-labelledby="t-cns" tabindex="0" hidden>
+            <p>충원 전화 담당이에요.</p>
+            <ul class="list">
+              <li>처음 한 번: PC에 장비 연결, 프로그램 설치</li>
+              <li>매일 업무 전: 녹음 테스트</li>
+              <li>충원 전화와 통화 결과 입력</li>
+              <li>남은 인원과 통화내역 확인</li>
+              <li>업무를 마치기 전: 미전송 녹취파일 확인</li>
+            </ul>
+          </div>
+        </div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/4071d538efb58173b75af6e323d50c53" target="_blank" rel="noopener">시스템 개요 및 충원 진행 순서</a></p>
+      </div>
+      <div class="sec" id="cw-pc">
+        <h2>상담자 PC 준비 (처음 한 번)</h2>
+        <ol class="steps">
+          <li><b>장비 연결</b>교내 전화선을 녹취장비(Zi Phone Ⅱ)의 LINE 단자에, 녹취장비를 USB로 PC에 연결하고 헤드셋을 꽂아요.</li>
+          <li><b>프로그램 설치</b>설치 파일을 관리자 권한으로 실행해요.</li>
+          <li><b>관리자 권한 설정</b>프로그램 아이콘 › 속성 › 호환성 › 모든 사용자에 대한 설정 변경 › 관리자 권한으로 이 프로그램 실행. <span class="em">이 설정이 없으면 녹취가 안 돼요.</span></li>
+          <li><b>라이선스 키 입력</b>키는 담당 운영자에게 받아요.</li>
+          <li><b>Windows 마이크 허용</b>설정 › 개인 정보 및 보안 › 마이크에서 마이크 접근과 앱 접근을 모두 켜요. 꺼져 있으면 통화는 돼도 녹취가 안 돼요.</li>
+          <li><b>녹음 테스트</b>충원업무 관리 › 상담자 › 녹음 테스트에서 전화를 걸고, 재생해서 양쪽 목소리가 모두 들리는지 확인해요.</li>
+        </ol>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>메인 PC는 충원 서버 설정이 먼저예요</b><p>서버 설정이 안 돼 있으면 녹취 파일이 저장되지 않아요. 담당 운영자에게 요청해요.</p></div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/1-4071d538efb58163aa53dd39935572f6" target="_blank" rel="noopener">1장 시작하기</a></p>
+      </div>
+      <div class="sec" id="cw-order">
+        <h2>차수별 충원 순서 (PIMS 연동 기준)</h2>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">언제</th><th scope="col">무엇을</th><th scope="col">내용</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="언제">최초 1회</th><td data-l="무엇을">기초자료 등록</td><td data-l="내용">PIMS 데이터 연동, 그룹(계열) 등록, 환경설정, 사용자 등록·배정</td></tr>
+              <tr><th scope="row" data-l="언제">차수마다</th><td data-l="무엇을">충원 진행</td><td data-l="내용">충원현황 확인, 녹음 테스트, 전화통보, 미충원 0명까지</td></tr>
+              <tr><th scope="row" data-l="언제">차수마다</th><td data-l="무엇을">결과 보내기</td><td data-l="내용">충원데이터 내보내기로 PIMS에 전송. 필요하면 마감관리에서 마감</td></tr>
+              <tr><th scope="row" data-l="언제">다음 차수</th><td data-l="무엇을">상태 가져오기</td><td data-l="내용">수납이 끝나면 등록·환불 데이터를 가져와 다시 충원해요</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>PIMS를 쓰지 않는 학교</b><p>모집인원과 지원자정보를 파일로 올리고, 마감 뒤 결과를 내려받아 교내 시스템에 반영하고, 다음 차수 전에 합격자상태를 업로드해요.</p></div>
+      </div>
+      <div class="sec" id="cw-set">
+        <h2>환경설정에서 정하는 것</h2>
+        <p class="path">메뉴 <b>관리자 기능 › 환경설정</b></p>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="항목">충원업무</th><td data-l="내용"><b>자동충원</b>: 모집인원만큼 자동 선발. <b>일괄충원</b>: 관리자가 먼저 선발하고 상담자는 선발된 사람에게만 전화</td></tr>
+              <tr><th scope="row" data-l="항목">모집단위 배정</th><td data-l="내용">상담자에게 전체 모집단위를 보여줄지, 배정한 모집단위만 보여줄지</td></tr>
+              <tr><th scope="row" data-l="항목">기능 선택</th><td data-l="내용">목록에서 골라 통화, 상담자 데이터 수정 허용, 중복지원자 표시</td></tr>
+              <tr><th scope="row" data-l="항목">전화기능</th><td data-l="내용">교내 회선 종류. 일반전화 중 키폰은 지원하지 않아요. 밖으로 안 걸리면 외부전화 연결번호(9, 3 등)를 넣어요.</td></tr>
+              <tr><th scope="row" data-l="항목">녹취파일 전송</th><td data-l="내용">네트워크 드라이브 또는 HTTP 서버</td></tr>
+              <tr><th scope="row" data-l="항목">SMS, 안내문구</th><td data-l="내용">합격 시 문구, 통화 실패 시 문구, 상담자가 읽을 통화 안내문구</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn"><svg aria-hidden="true"><use href="#i-warn"/></svg><b>충원 진행 중에는 환경설정을 바꾸지 않아요</b><p>충원 방식과 화면 동작이 바로 바뀌어요.</p></div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/4071d538efb5817cb615e65af91739eb" target="_blank" rel="noopener">환경설정</a></p>
+      <p class="dz"><span class="tag">되돌릴 수 없음</span><span>모집시기 관리의 <b>지원자정보 삭제하기</b>는 지원자정보와 충원 데이터를 지워요. 충원을 시작한 뒤에는 담당 운영자와 먼저 이야기해요. <a href="#danger">전체 목록</a></span></p>
+      </div>
+      <div class="sec" id="cw-call">
+        <h2>상담자의 충원 전화</h2>
+        <p class="path">메뉴 <b>충원업무 관리 › 상담자 › 충원 전화통보</b></p>
+        <ol class="steps">
+          <li><b>모집단위 고르기</b>충원할 모집단위를 조회해 골라요. 안 보이면 관리자에게 모집단위 배정을 요청해요.</li>
+          <li><b>충원진행</b>충원진행을 누르면 석차 순으로 대상자가 자동 선택돼요.</li>
+          <li><b>전화번호와 문자</b>필요하면 전화번호를 고치거나 SMS를 보내요.</li>
+          <li><b>결과 입력</b>통화가 끝나면 충원 결과를 입력해요. 통화내역을 더블클릭하면 녹취를 들을 수 있어요.</li>
+        </ol>
+        <div class="note"><svg aria-hidden="true"><use href="#i-info"/></svg><b>중복지원자 경고가 뜨면</b><p>다른 전형에도 지원한 지원자예요. 지원한 모집단위가 같은지, 두 지원 건의 상태(등록완료와 예비, 예비와 예비, 등록예정과 예비)를 보고 학교 정책에 따라 안내해요.</p></div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/3-4071d538efb58142bde5d7acef95de77" target="_blank" rel="noopener">3장 상담자 가이드</a></p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="이전 다음 페이지"></nav>
+  </div>
+</section>
+
+<!-- ===================== 되돌릴 수 없는 작업 ===================== -->
+<section class="page" id="danger" data-title="되돌릴 수 없는 작업">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#start">처음 화면</a> › 되돌릴 수 없는 작업</p>
+      <h1 tabindex="-1">누르기 전에 한 번 더 확인할 버튼</h1>
+      <p class="lead">아래 버튼은 결과를 되돌리기 어렵거나 지원자에게 바로 영향을 줘요. 가능하면 먼저 엑셀저장으로 백업하고, 확신이 없으면 담당 운영자와 먼저 이야기해요.</p>
+      <nav class="onpage" aria-label="이 페이지 목차"></nav>
+    </div>
+    <div class="body" style="max-width:none">
+      <div class="sec" id="danger-pims">
+        <h2>PIMS</h2>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">버튼</th><th scope="col">위치</th><th scope="col">결과</th><th scope="col">안전하게 하려면</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="버튼">학생데이터 삭제 <span class="badge red">복구 불가</span></th><td data-l="위치">기본데이터 업로드</td><td data-l="결과">지원자 데이터와 로그 전체 삭제</td><td data-l="안전하게">최초 발표 전에만. 발표 뒤에는 운영자 문의</td></tr>
+              <tr><th scope="row" data-l="버튼">데이터삭제</th><td data-l="위치">추가데이터 업로드</td><td data-l="결과">선택한 탭의 추가데이터 삭제</td><td data-l="안전하게">현재 데이터를 엑셀로 보관한 뒤 실행</td></tr>
+              <tr><th scope="row" data-l="버튼">마감처리 <span class="badge blue">운영자 협의</span></th><td data-l="위치">차수 및 기간 설정</td><td data-l="결과">차수 확정, 다음 차수 생성</td><td data-l="안전하게">미결제자, 실패자, 환불 상태를 확인한 뒤 실행</td></tr>
+              <tr><th scope="row" data-l="버튼">일괄불합격처리</th><td data-l="위치">미결제자 불합격 처리</td><td data-l="결과">선택한 합격자를 불합격으로</td><td data-l="안전하게">대상 목록을 학교 안에서 확인한 뒤 실행</td></tr>
+              <tr><th scope="row" data-l="버튼">환불자 선택승인·완료처리</th><td data-l="위치">환불 신청자·승인자 조회</td><td data-l="결과">상태 변경, 지원자에게 알림톡</td><td data-l="안전하게">재무 부서와 대상자를 확정한 뒤 실행</td></tr>
+              <tr><th scope="row" data-l="버튼">발표 삭제</th><td data-l="위치">합격자발표 설정 STEP1</td><td data-l="결과">발표 페이지 설정 삭제</td><td data-l="안전하게">진행 중이거나 예정된 발표는 삭제하지 않아요</td></tr>
+              <tr><th scope="row" data-l="버튼">영역 삭제 <span class="badge red">복구 불가</span></th><td data-l="위치">합격자발표 설정 STEP4 영역추가</td><td data-l="결과">추가영역 설정 삭제</td><td data-l="안전하게">삭제 전 설정 내용을 따로 적어 둬요</td></tr>
+              <tr><th scope="row" data-l="버튼">주소 재발급</th><td data-l="위치">발표·등록·환불 페이지</td><td data-l="결과">기존 링크를 쓸 수 없게 돼요</td><td data-l="안전하게">학교 홈페이지 링크도 바로 바꿔요</td></tr>
+              <tr><th scope="row" data-l="버튼">실패목록 초기화</th><td data-l="위치">등록 실패자 조회</td><td data-l="결과">실패 목록 비움</td><td data-l="안전하게">실행 전 엑셀저장</td></tr>
+              <tr><th scope="row" data-l="버튼">IP 삭제, IP접속제한 해제</th><td data-l="위치">IP 접근 제어</td><td data-l="결과">접속 차단 또는 보안 해제</td><td data-l="안전하게">지금 쓰는 PC의 IP를 지우면 바로 접속이 끊길 수 있어요</td></tr>
+              <tr><th scope="row" data-l="버튼">API 키 교체</th><td data-l="위치">외부연동 API 관리</td><td data-l="결과">기존 키 즉시 폐기, 연동 중단 가능</td><td data-l="안전하게">연동 담당자와 시점을 맞춰요</td></tr>
+              <tr><th scope="row" data-l="버튼">초기화</th><td data-l="위치">등록·환불 화면 설정, 팝업 설정</td><td data-l="결과">기본값으로 돌아가요</td><td data-l="안전하게">필요한 문구를 따로 복사해 둬요</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/9-4aa83fa5d34c43788e57427de400d7b6" target="_blank" rel="noopener">9장 되돌릴 수 없는 작업</a></p>
+      </div>
+      <div class="sec" id="danger-cw">
+        <h2>충원(녹취) 시스템</h2>
+        <div class="table">
+          <table class="stack">
+            <thead><tr><th scope="col">작업</th><th scope="col">결과</th><th scope="col">안전하게 하려면</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="작업">초기화 후 등록</th><td data-l="결과">해당 모집시기의 기존 데이터를 모두 지우고 다시 올려요</td><td data-l="안전하게">처음 올릴 때나 전체를 다시 올릴 때만. 일부만 더하려면 추가등록</td></tr>
+              <tr><th scope="row" data-l="작업">지원자정보 삭제하기</th><td data-l="결과">모집시기 관리에서 지원자정보와 충원 데이터 삭제</td><td data-l="안전하게">충원을 시작한 뒤에는 운영자와 먼저 협의</td></tr>
+              <tr><th scope="row" data-l="작업">충원 중 환경설정 변경</th><td data-l="결과">충원 방식과 화면 동작이 바뀌어요</td><td data-l="안전하게">충원 진행 중에는 바꾸지 않아요</td></tr>
+              <tr><th scope="row" data-l="작업">충원데이터 내보내기</th><td data-l="결과">PIMS 상태가 예비에서 합격으로 바뀌어요</td><td data-l="안전하게">전송 차수, 기간, 추가 합격자 수를 확인한 뒤 전송</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <nav class="pager" aria-label="이전 다음 페이지"></nav>
+  </div>
+</section>
+
+<!-- ===================== 질문·용어 ===================== -->
+<section class="page" id="faq" data-title="자주 묻는 질문·용어">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="#start">처음 화면</a> › 질문·용어</p>
+      <h1 tabindex="-1">막혔을 때 먼저 찾아보세요</h1>
+      <p class="lead">PIMS와 충원(녹취) 시스템에서 자주 묻는 질문을 주제별로 모았어요. 낱말로 찾으면 안내 페이지의 관련 부분도 함께 보여 줘요.</p>
+    </div>
+    <div class="finder" role="search">
+      <label for="faqQ">질문과 안내에서 찾기</label>
+      <div class="row">
+        <input type="search" id="faqQ" placeholder="예: 문자, 마감, 녹음, 로그아웃" autocomplete="off">
+        <button class="btn line small" type="button" id="faqClear">지우기</button>
+      </div>
+      <p class="status" id="faqStatus" aria-live="polite"></p>
+    </div>
+    <div class="body">
+      <div class="hits" id="hits" hidden><b>안내 페이지에서 찾은 곳</b><ul id="hitList"></ul></div>
+      <div class="empty" id="faqEmpty" hidden>찾는 내용이 없어요. 다른 낱말로 찾아보거나, 담당 운영자에게 서비스아이디와 함께 문의해 주세요.</div>
+      <div class="sec" id="faq-q">
+        <h2>자주 묻는 질문</h2>
+        <div class="qgroup" id="faq-g1"><h3>메뉴와 권한</h3>
+          <details><summary>메뉴에 등록 관리, 환불 관리가 보이지 않아요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>고른 모집구분이 발표만 쓰는 서비스이거나 계정 권한이 없는 경우예요. 왼쪽 위 모집구분을 다시 확인하고, 그래도 안 보이면 담당 운영자에게 문의해요.</p></div></details>
+          <details><summary>메뉴를 누르면 메인 화면으로 돌아가요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>그 메뉴의 권한이 없는 계정이에요(예: 데이터 다운로드, 권한설정). Master 계정 담당자나 담당 운영자에게 권한을 요청해요.</p></div></details>
+          <details><summary>갑자기 로그아웃됐어요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>60분 동안 움직임이 없으면 자동으로 로그아웃돼요. 오른쪽 위 타이머를 확인하고, 긴 문구를 쓸 때는 중간에 저장해요.</p></div></details>
+          <details><summary>설정을 바꾼 사람을 어떻게 확인하나요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>서비스 운영 관리 › 로그 조회 › 관리자 로그에서 분류와 기간을 골라 조회하면 관리자 아이디, 접속 IP, 작업 내용이 나와요.</p></div></details>
+        </div>
+        <div class="qgroup" id="faq-g2"><h3>문자와 알림톡</h3>
+          <details><summary>지원자에게 문자가 가지 않았어요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>네 가지를 확인해요. 등록·환불 화면 설정 SMS 탭에 발신번호가 골라져 있는지, 그 번호가 SMS 번호 관리에서 "등록 완료"인지, 기본데이터에 휴대폰 번호가 있는지, 발송 가능 문자 수가 남았는지. 발송 이력은 로그 조회 › SMS 로그에 있어요.</p></div></details>
+          <details><summary>알림톡 문구를 학교에 맞게 바꿀 수 있나요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>장학결제, 문서등록, 가상계좌, 환불 신청·승인·완료 알림톡은 고정 문구라 바꿀 수 없어요. 직접 고칠 수 있는 건 본인인증 SMS 문구와 SMS 발송 메뉴의 개별 문자예요. 알림톡의 환불 명칭(환불, 포기)을 바꿔야 하면 운영자에게 문의해요.</p></div></details>
+        </div>
+        <div class="qgroup" id="faq-g3"><h3>발표와 데이터</h3>
+          <details><summary>발표 뒤에 합격자 데이터 오류를 발견했어요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>학생데이터를 삭제하면 안 돼요. 고칠 수 있는 항목은 대상자 조회의 지원자 상세에서 고치고, 그 밖의 항목은 수정요청게시판이나 담당 운영자에게 바로 알려요.</p></div></details>
+          <details><summary>학교 홈페이지에는 어떤 발표 링크를 걸어야 하나요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>STEP2(발표 목록) 주소를 권장해요. 차수가 늘어도 링크를 바꿀 필요가 없어요. 발표 종류가 여러 개면 팝업페이지 주소를 거는 방법도 있어요.</p></div></details>
+          <details><summary>처음 접속했더니 숫자가 모두 "."으로 보여요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>아직 기본데이터를 올리지 않은 상태예요. 기본데이터를 올리면 숫자가 보여요.</p></div></details>
+          <details><summary>지원자 이름이나 주민번호를 바꿨는데 충원 시스템에는 그대로예요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>충원 시스템과 연동한 뒤에는 PIMS에서 고쳐도 충원 시스템에 함께 반영되지 않아요. 충원 시스템 › 기준정보 관리 › 지원자정보 업로드에서 따로 고치고, 자세한 건 담당 운영자에게 확인해요.</p></div></details>
+        </div>
+        <div class="qgroup" id="faq-g4"><h3>마감과 차수</h3>
+          <details><summary>다음 차수(추가1차 등)는 어떻게 만드나요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>직접 만들지 않아요. 현재 차수를 마감처리하면 자동으로 생겨요.</p></div></details>
+          <details><summary>환불 신청자는 마감하면 어떻게 되나요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>신청 상태로 남아 있으면 다음 차수에서 합격자로 처리돼요. 승인까지 끝난 지원자는 마감 전에 상태를 정리해요.</p></div></details>
+          <details><summary>마감을 잘못 눌렀어요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>마감완료 버튼으로 이전 상태로 되돌릴 수 있지만, 되돌리기 전에 꼭 담당 운영자와 협의해요.</p></div></details>
+          <details><summary>다음 차수에 이전 차수 등록포기자가 같이 조회돼요. (충원 시스템)<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>마감관리에서 마감할 때 "통화결과의 포기자를 불합격 처리"에 체크하면 예비-등록포기가 합격-등록포기로 바뀌어 다음 차수에 보이지 않아요.</p></div></details>
+          <details><summary>정시 충원 중 수시 환불자가 생기면 모집인원은 어떻게 바꾸나요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>충원 시스템 모집인원 수정에서 수시 환불자 수만큼 정시의 해당 모집단위 인원을 늘린 뒤 충원해요.</p></div></details>
+        </div>
+        <div class="qgroup" id="faq-g5"><h3>충원 시스템 설치와 장비</h3>
+          <details><summary>프로그램 등록 오류(시리얼 경로 오류)가 나요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>프로그램 아이콘 › 속성 › 모든 사용자에 대한 설정 변경에서 "관리자 권한으로 이 프로그램 실행"을 체크하고 적용해요.</p></div></details>
+          <details><summary>"녹취장비가 연결되어 있지 않습니다"라고 나와요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>녹취장비가 PC에 연결되지 않은 상태예요. USB 케이블을 다시 확인해요.</p></div></details>
+          <details><summary>"정의되지 않은 외부 오류"나 "녹음시작 실패"가 나와요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>먼저 관리자 권한 실행 설정을 확인해요. 그래도 안 되면 사용자 계정 컨트롤(UAC) 설정을 낮추는 방법이 있는데, PC 보안 수준이 낮아지므로 학교 전산 부서와 협의한 뒤 진행해요.</p></div></details>
+          <details><summary>녹음 테스트에서 재생해도 소리가 안 들려요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>Windows 설정 › 개인 정보 › 마이크에서 앱의 마이크 접근이 켜져 있는지, 케이블이 제대로 꽂혀 있는지 확인해요.</p></div></details>
+        </div>
+        <div class="qgroup" id="faq-g6"><h3>충원 시스템 세팅과 운영</h3>
+          <details><summary>'추가등록'과 '초기화 후 등록'은 뭐가 달라요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>추가등록은 처음 올리거나 이미 올린 데이터와 겹치지 않는 데이터를 더해요. 초기화 후 등록은 그 모집시기의 기존 데이터를 모두 지우고 올려요. 충원 데이터가 있으면 지워지지 않으니, 지우려면 모집시기 관리에서 삭제해요.</p></div></details>
+          <details><summary>전화를 걸면 신호가 안 가거나 교환실로 연결돼요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>환경설정 › 운영환경 설정의 전화기능 설정에서 외부전화 연결번호(9, 3 등)를 넣고, 콤마(,)로 발신 간격을 조절해요.</p></div></details>
+          <details><summary>충원 화면에 모집단위가 안 보여요.<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>상담자별 모집단위 배정이 "배정된 모집단위 보기"인데 로그인한 상담자에게 배정이 없는 경우예요. 사용자 등록에서 모집단위를 배정해요.</p></div></details>
+          <details><summary>2지망 지원자도 충원할 수 있나요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>충원 시스템은 모집시기별로 수험번호를 하나씩 관리해요. 2지망 지원자정보를 다른 수험번호로 올리면 관리할 수 있어요.</p></div></details>
+          <details><summary>충원 없이 녹취만 하려면요?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div class="ans"><p>지원자 개별 통화에서 지원자를 골라 통화하면 녹취돼요. 충원 대상자면 결과도 입력할 수 있고, 통화내역은 함께 관리돼요.</p></div></details>
+        </div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/10-de0c1e68f33144b4b17946aba9714053" target="_blank" rel="noopener">PIMS 자주 묻는 질문</a><a href="https://app.notion.com/p/jinhakapply/4-FAQ-4071d538efb5818cbdc7e52f1a7c09c0" target="_blank" rel="noopener">충원 FAQ·문제 해결</a></p>
+      </div>
+      <div class="sec" id="faq-terms">
+        <h2>용어</h2>
+        <div class="table">
+          <table class="stack" id="terms">
+            <thead><tr><th scope="col">용어</th><th scope="col">뜻</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-l="용어">모집구분(서비스)</th><td data-l="뜻">시스템을 나누는 가장 큰 단위. 수시, 정시, 추가모집이 각각 따로이고, 데이터·설정·링크도 따로 관리돼요.</td></tr>
+              <tr><th scope="row" data-l="용어">서비스아이디</th><td data-l="뜻">모집구분의 6자리 고유번호. 문의할 때 알려 주면 빨라요.</td></tr>
+              <tr><th scope="row" data-l="용어">차수</th><td data-l="뜻">발표·등록 회차. 최초, 추가1차, 추가2차 순이고 마감처리 때 자동으로 생겨요.</td></tr>
+              <tr><th scope="row" data-l="용어">마감처리</th><td data-l="뜻">한 차수의 등록을 끝내고 결과를 확정하는 작업</td></tr>
+              <tr><th scope="row" data-l="용어">충원</th><td data-l="뜻">미등록 합격자의 자리를 예비대상자로 채우는 추가 합격 과정</td></tr>
+              <tr><th scope="row" data-l="용어">기본데이터, 추가데이터</th><td data-l="뜻">지원자 명단 엑셀, 그리고 정원·예비순위·은행코드 같은 보충 자료</td></tr>
+              <tr><th scope="row" data-l="용어">예비순위, 계산된 예비순위</th><td data-l="뜻">처음 올린 순번, 그리고 앞 순번이 합격하며 당겨진 현재 순번</td></tr>
+              <tr><th scope="row" data-l="용어">합격 후 불합격</th><td data-l="뜻">합격했지만 미등록·포기로 불합격 처리된 상태</td></tr>
+              <tr><th scope="row" data-l="용어">사정제외</th><td data-l="뜻">심사 대상에서 빠진 지원자. 기본데이터의 불합격 표시에 써요.</td></tr>
+              <tr><th scope="row" data-l="용어">발표범위</th><td data-l="뜻">그 발표에 포함할 전형·모집단위. 고르지 않으면 다음 단계로 못 가요.</td></tr>
+              <tr><th scope="row" data-l="용어">공통·개인·추가영역</th><td data-l="뜻">결과 화면을 나누는 단위. 모든 지원자, 특정 지원자, 특정 전형·모집단위</td></tr>
+              <tr><th scope="row" data-l="용어">문서등록</th><td data-l="뜻">돈을 내지 않고 온라인 문서로 등록 의사를 표시하는 방식</td></tr>
+              <tr><th scope="row" data-l="용어">가상계좌</th><td data-l="뜻">지원자마다 발급되는 입금 전용 계좌. 입금하면 자동으로 등록 완료돼요.</td></tr>
+              <tr><th scope="row" data-l="용어">필수금액, 선택금액</th><td data-l="뜻">입학금·수업료처럼 반드시 내는 돈, 학생회비처럼 고를 수 있는 돈</td></tr>
+              <tr><th scope="row" data-l="용어">신청, 승인, 완료</th><td data-l="뜻">환불 처리 3단계. 지원자 신청, 학교 승인, 송금 뒤 완료</td></tr>
+              <tr><th scope="row" data-l="용어">Master 계정</th><td data-l="뜻">학교의 최고 권한 계정. 학생데이터 삭제 같은 위험 작업은 이 계정만 돼요.</td></tr>
+              <tr><th scope="row" data-l="용어">자동충원, 일괄충원</th><td data-l="뜻">충원 시스템의 두 방식. 석차 순 자동 선발, 관리자가 먼저 일괄 선발</td></tr>
+              <tr><th scope="row" data-l="용어">그룹(계열) 충원</th><td data-l="뜻">인문·자연계열처럼 모집단위를 묶어 그룹석차 순으로 충원하는 방식</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source"><b>노션 원문</b><a href="https://app.notion.com/p/jinhakapply/3-ee79e24d843748c4a43e2b6f247bf6ac" target="_blank" rel="noopener">3장 용어집</a></p>
+      </div>
+    </div>
+    <nav class="pager" aria-label="이전 다음 페이지"></nav>
+  </div>
+</section>
+
+</main>
+
+<aside class="help" aria-label="빠른 도움">
+  <div class="wrap">
+    <p><b>막혔나요?</b>담당 운영자에게 묻기 전에 질문부터 찾아보세요.</p>
+    <div class="acts">
+      <a class="btn small" href="#faq">질문 찾기</a>
+      <a class="btn small o-light" href="#danger">되돌릴 수 없는 작업</a>
+    </div>
+  </div>
+</aside>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav class="fcols" id="fcols" aria-label="전체 안내 목록"></nav>
+    <div class="flegal">
+      <span>진학어플라이 운영부</span>
+      <span>PIMS 학교 담당자 안내</span>
+      <button class="btn o small" type="button" id="printBtn">안내 전체 인쇄</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pages = $$('.page');
+  const order = pages.map(p => p.id);
+  const baseTitle = 'PIMS 학교 담당자 안내';
+  const top = $('#top'), nav = $('#nav'), navList = $('#navList'), menuBtn = $('.menu-btn'), backdrop = $('#backdrop');
+  const isMobile = () => matchMedia('(max-width:1180px)').matches;
+  let current = null;
+
+  const titleOf = (id) => id === 'start' ? '처음 화면' : document.getElementById(id).dataset.title;
+  const secsOf = (id) => $$('#' + id + ' .sec[id]').filter(s => s.querySelector(':scope > h2')).map(s => ({ id: s.id, t: s.querySelector(':scope > h2').textContent.trim() }));
+  const leadOf = (id) => { const l = $('#' + id + ' .page-head .lead'); if (!l) return ''; const t = l.textContent.trim(); const m = t.match(/^.*?요\./); return m ? m[0] : t; };
+
+  // 메뉴 구성 (Adobe 메가 메뉴 방식: 그룹 하나 = 흰 카드 여러 장)
+  const pageCard = (id) =>
+    '<article class="mm-card"><h2>' + esc(titleOf(id)) + '</h2><p>' + esc(leadOf(id)) + '</p><ul>' +
+    secsOf(id).map(s => '<li><a href="#' + s.id + '">' + esc(s.t) + '</a></li>').join('') +
+    '</ul><a class="btn o small" href="#' + id + '">페이지로 이동</a></article>';
+  const notionWanted = ['1장 로그인과 기본 화면', '2장 한눈에 보는 업무 흐름', '7장 데이터 관리', '12장 마감 및 충원 처리', '9장 되돌릴 수 없는 작업', 'PIMS 자주 묻는 질문', '시스템 개요 및 충원 진행 순서', '충원 FAQ·문제 해결'];
+  const notionLinks = () => {
+    const seen = new Map();
+    $$('.source a').forEach(a => { const t = a.textContent.trim(); if (notionWanted.includes(t) && !seen.has(t)) seen.set(t, a.href); });
+    return notionWanted.filter(t => seen.has(t)).map(t => '<li><a href="' + esc(seen.get(t)) + '" target="_blank" rel="noopener">' + esc(t) + '<span class="ext">새 창</span></a></li>').join('');
+  };
+  const helpCards = () =>
+    '<article class="mm-card"><h2>자주 묻는 질문</h2><p>주제별로 모은 질문이에요.</p><ul>' +
+    $$('#faq .qgroup[id]').map(g => '<li><a href="#' + g.id + '">' + esc(g.querySelector('h3').textContent.trim()) + '</a></li>').join('') +
+    '</ul><a class="btn o small" href="#faq">질문 찾기로 이동</a></article>' +
+    '<article class="mm-card"><h2>용어</h2><p>화면에 나오는 말을 쉬운 말로 풀었어요.</p><ul>' +
+    ['모집구분(서비스)', '차수', '마감처리', '예비순위, 계산된 예비순위', '발표범위'].map(t => '<li><a href="#faq-terms">' + esc(t) + '</a></li>').join('') +
+    '</ul><a class="btn o small" href="#faq-terms">용어 전체 보기</a></article>' +
+    '<article class="mm-card"><h2>노션 매뉴얼</h2><p>화면 단위의 자세한 설명은 노션 원문에 있어요.</p><ul>' + notionLinks() + '</ul></article>' +
+    '<article class="mm-card"><h2>문의하기 전에</h2><ul class="tips"><li>화면 왼쪽 아래 서비스아이디를 함께 알려 주세요.</li><li>기록이 남아야 하는 요청은 서비스 운영 관리 › 수정요청게시판에 남겨요.</li><li>메뉴가 안 보이면 계약 서비스와 계정 권한부터 확인해요.</li></ul><a class="btn o small" href="#danger">되돌릴 수 없는 작업</a></article>';
+
+  const NAV = [
+    { label: '업무 흐름', href: '#flow', pages: ['flow'] },
+    { label: '설정과 데이터', id: 'mm-set', pages: ['data', 'setup'] },
+    { label: '마감과 충원', id: 'mm-close', pages: ['close', 'chungwon'] },
+    { label: '되돌릴 수 없는 작업', href: '#danger', pages: ['danger'], danger: true },
+    { label: '도움말', id: 'mm-help', pages: ['faq'], help: true }
+  ];
+  navList.innerHTML = NAV.map(n => n.href
+    ? '<li><a class="mn-link' + (n.danger ? ' is-danger' : '') + '" href="' + n.href + '">' + n.label + '</a></li>'
+    : '<li><button class="mn-btn" type="button" aria-expanded="false" aria-controls="' + n.id + '">' + n.label + '<svg aria-hidden="true"><use href="#i-down"/></svg></button>' +
+      '<div class="mm" id="' + n.id + '"><div class="wrap"><div class="mm-grid">' + (n.help ? helpCards() : n.pages.map(pageCard).join('')) + '</div></div></div></li>'
+  ).join('');
+
+  const mmBtns = $$('.mn-btn', navList);
+  const panelOf = (b) => document.getElementById(b.getAttribute('aria-controls'));
+  const closeMega = (focusBtn) => {
+    mmBtns.forEach(b => { b.setAttribute('aria-expanded', 'false'); panelOf(b).classList.remove('is-open'); });
+    top.classList.remove('is-menu'); backdrop.classList.remove('is-on');
+    if (focusBtn) focusBtn.focus();
+  };
+  const closeMobile = (focus) => {
+    nav.classList.remove('is-open'); document.body.classList.remove('lock');
+    menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.querySelector('span').textContent = '메뉴';
+    menuBtn.querySelector('use').setAttribute('href', '#i-menu');
+    if (focus) menuBtn.focus();
+  };
+  mmBtns.forEach(b => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    if (isMobile()) { b.setAttribute('aria-expanded', String(!open)); panelOf(b).classList.toggle('is-open', !open); return; }
+    closeMega();
+    if (!open) { b.setAttribute('aria-expanded', 'true'); panelOf(b).classList.add('is-open'); top.classList.add('is-menu'); backdrop.classList.add('is-on'); }
+  }));
+  menuBtn.addEventListener('click', () => {
+    const open = !nav.classList.contains('is-open');
+    if (!open) return closeMobile(false);
+    nav.classList.add('is-open'); document.body.classList.add('lock');
+    menuBtn.setAttribute('aria-expanded', 'true'); menuBtn.querySelector('span').textContent = '닫기';
+    menuBtn.querySelector('use').setAttribute('href', '#i-close');
+    const first = navList.querySelector('a,button'); if (first) first.focus();
+  });
+  backdrop.addEventListener('click', () => closeMega());
+  document.addEventListener('click', (e) => { if (!isMobile() && top.classList.contains('is-menu') && !top.contains(e.target)) closeMega(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openBtn = mmBtns.find(b => b.getAttribute('aria-expanded') === 'true');
+    if (!isMobile() && openBtn) { closeMega(openBtn); return; }
+    if (nav.classList.contains('is-open')) closeMobile(true);
+  });
+  matchMedia('(max-width:1180px)').addEventListener('change', () => { closeMega(); closeMobile(false); });
+
+  // 스크롤하면 머리가 떠 있는 막대로
+  const onScroll = () => top.classList.toggle('is-float', scrollY > 12);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 푸터 목록
+  const FOOT = [
+    { label: '시작', pages: ['start', 'flow'] },
+    { label: '설정과 데이터', pages: ['data', 'setup'] },
+    { label: '마감과 충원', pages: ['close', 'chungwon'] },
+    { label: '확인과 도움말', pages: ['danger', 'faq'] }
+  ];
+  const homeLinks = [['start-task', '지금 어떤 일을 하시나요?'], ['start-five', '꼭 알아 둘 다섯 가지'], ['start-login', '접속과 로그인']];
+  const fcols = $('#fcols');
+  fcols.innerHTML = FOOT.map(c => '<details><summary>' + c.label + '<svg aria-hidden="true"><use href="#i-down"/></svg></summary><ul>' +
+    c.pages.map(id => '<li class="pg"><a href="#' + id + '">' + esc(titleOf(id)) + '</a></li>' +
+      (id === 'start' ? homeLinks.map(([h, t]) => '<li><a href="#' + h + '">' + t + '</a></li>').join('')
+        : id === 'faq' ? '<li><a href="#faq-q">자주 묻는 질문</a></li><li><a href="#faq-terms">용어</a></li>'
+        : secsOf(id).slice(0, 4).map(s => '<li><a href="#' + s.id + '">' + esc(s.t) + '</a></li>').join(''))
+    ).join('') + '</ul></details>').join('');
+  const mqF = matchMedia('(min-width:901px)');
+  const setF = () => $$('details', fcols).forEach(d => { d.open = mqF.matches; });
+  mqF.addEventListener('change', setF); setF();
+
+  // 페이지 전환
+  const pageOf = (hash) => {
+    const id = (hash || '').replace(/^#/, '');
+    if (!id || id === 'main') return { page: current || 'start', target: null, keep: id === 'main' };
+    if (order.includes(id)) return { page: id, target: null };
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(id)); } catch (e) { el = null; }
+    if (el) { const p = el.closest('.page'); if (p) return { page: p.id, target: el }; }
+    return { page: 'start', target: null };
+  };
+  const markNav = (page) => {
+    $$('.mn-link', navList).forEach(a => { if (a.getAttribute('href') === '#' + page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    mmBtns.forEach((b, i) => {
+      const n = NAV.find(x => x.id === b.getAttribute('aria-controls'));
+      const on = n.pages.includes(page);
+      b.classList.toggle('is-current', on);
+      let sr = b.querySelector('.sr');
+      if (on && !sr) { sr = document.createElement('span'); sr.className = 'sr'; sr.textContent = ' (지금 보는 묶음)'; b.insertBefore(sr, b.querySelector('svg')); }
+      if (!on && sr) sr.remove();
+    });
+  };
+  const show = (hash, fromLoad) => {
+    const r = pageOf(hash);
+    if (r.keep) return;
+    const { page, target } = r;
+    const changed = page !== current;
+    if (changed) {
+      pages.forEach(p => p.classList.toggle('is-on', p.id === page));
+      markNav(page);
+      document.title = page === 'start' ? baseTitle : titleOf(page) + ' | ' + baseTitle;
+      current = page;
+    }
+    closeMega(); closeMobile(false);
+    if (target) {
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ block: 'start' });
+        if (!fromLoad) {
+          const h = target.matches('h2,h3') ? target : target.querySelector('h2,h3');
+          if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+        }
+      });
+    } else if (changed) {
+      scrollTo(0, 0);
+      if (!fromLoad) { const h1 = $('#' + page + ' h1'); if (h1) h1.focus({ preventScroll: true }); }
+    }
+  };
+
+  // 이 페이지 목차와 이전 다음
+  pages.forEach((p, i) => {
+    const op = p.querySelector('.onpage');
+    if (op) op.innerHTML = '<span>이 페이지에서</span>' + secsOf(p.id).map(s => '<a href="#' + s.id + '">' + esc(s.t) + '</a>').join('');
+    const pager = p.querySelector('.pager');
+    if (pager) {
+      const prev = i > 0 ? pages[i - 1] : null, next = i < pages.length - 1 ? pages[i + 1] : null;
+      pager.innerHTML = (prev ? '<a href="#' + prev.id + '"><span>이전</span><b>' + esc(titleOf(prev.id)) + '</b></a>' : '') +
+        (next ? '<a class="next" href="#' + next.id + '"><span>다음</span><b>' + esc(titleOf(next.id)) + '</b></a>' : '');
+    }
+  });
+
+  // 넓은 화면 오른쪽 목차
+  const tocLinks = [];
+  pages.forEach(p => {
+    const body = p.querySelector(':scope > .wrap > .body');
+    const isFaq = p.id === 'faq';
+    const secs = isFaq ? [...$$('.qgroup[id]', p), document.getElementById('faq-terms')] : $$('.sec[id]', p).filter(s => s.querySelector(':scope > h2'));
+    if (!body || (!isFaq && !p.querySelector('.onpage')) || body.style.maxWidth === 'none' || secs.length < 2) return;
+    const cols = document.createElement('div'); cols.className = 'cols';
+    body.parentNode.insertBefore(cols, body); cols.appendChild(body);
+    const aside = document.createElement('nav'); aside.className = 'toc'; aside.setAttribute('aria-label', '이 페이지 목차');
+    aside.innerHTML = '<h2>이 페이지에서</h2><ol>' + secs.map(s => '<li><a href="#' + s.id + '">' + esc(s.querySelector(':scope > h2, :scope > h3').textContent.trim()) + '</a></li>').join('') + '</ol>' +
+      '<p class="toc-help"><b>화면이 안내와 달라요?</b>계약 서비스와 계정 권한에 따라 메뉴가 달라요. 담당 운영자에게 서비스아이디와 함께 문의해요.</p>';
+    cols.appendChild(aside); p.classList.add('has-toc');
+    secs.forEach(s => tocLinks.push({ sec: s, link: aside.querySelector('a[href="#' + s.id + '"]') }));
+  });
+  const markToc = () => {
+    const on = $('.page.is-on');
+    const mine = tocLinks.filter(t => on && on.contains(t.sec) && !t.sec.hidden);
+    if (!mine.length) return;
+    let cur = mine[0];
+    mine.forEach(t => { if (t.sec.getBoundingClientRect().top <= 200) cur = t; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = mine[mine.length - 1];
+    tocLinks.forEach(t => { if (t === cur) t.link.setAttribute('aria-current', 'true'); else t.link.removeAttribute('aria-current'); });
+  };
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { markToc(); tick = false; }); } }, { passive: true });
+
+  addEventListener('hashchange', () => { show(location.hash, false); requestAnimationFrame(markToc); });
+  show(location.hash, true);
+  requestAnimationFrame(markToc);
+
+  // 전환 탭
+  $$('[data-tabs]').forEach(box => {
+    const tabs = $$('[role=tab]', box);
+    const select = (t, focus) => {
+      tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t, false));
+      t.addEventListener('keydown', (e) => {
+        let n = null;
+        if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') n = tabs[0];
+        if (e.key === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+  });
+
+  // 체크리스트 (이 브라우저에만 저장)
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem('pims-guide:' + k) || '[]'); } catch (e) { return []; } },
+    set(k, v) { try { localStorage.setItem('pims-guide:' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  $$('.check[data-store]').forEach(list => {
+    const key = list.dataset.store, boxes = $$('input', list), foot = list.nextElementSibling;
+    const count = foot && foot.querySelector('.count');
+    const update = () => { if (count) count.textContent = boxes.length + '개 중 ' + boxes.filter(b => b.checked).length + '개 확인'; };
+    const saved = store.get(key);
+    boxes.forEach((b, i) => { b.checked = !!saved[i]; b.addEventListener('change', () => { store.set(key, boxes.map(x => x.checked)); update(); }); });
+    const reset = foot && foot.querySelector('.reset');
+    if (reset) reset.addEventListener('click', () => { boxes.forEach(b => { b.checked = false; }); store.set(key, []); update(); });
+    update();
+  });
+
+  // 영상이 없으면 안내 문구
+  $$('.video video').forEach(v => {
+    const miss = () => v.closest('.video').classList.add('is-missing');
+    v.addEventListener('error', miss);
+    if (v.error || v.networkState === 3) miss();
+  });
+
+  // 찾기
+  const q = $('#faqQ'), status = $('#faqStatus'), empty = $('#faqEmpty'), hits = $('#hits'), hitList = $('#hitList');
+  const items = $$('#faq details'), groups = $$('#faq .qgroup'), termRows = $$('#terms tbody tr');
+  const secIndex = $$('.page:not(#faq) .sec[id]').map(s => ({ id: s.id, page: titleOf(s.closest('.page').id), title: ((s.querySelector('h2') || {}).textContent || '').trim(), text: s.textContent.replace(/\s+/g, ' ') }));
+  const norm = (s) => s.toLowerCase().replace(/\s+/g, '');
+  const run = () => {
+    const v = norm(q.value.trim());
+    let n = 0;
+    items.forEach(d => { const ok = !v || norm(d.textContent).includes(v); d.hidden = !ok; if (ok) n++; d.open = !!(v && ok); });
+    groups.forEach(g => {
+      g.hidden = !g.querySelector('details:not([hidden])');
+      const l = $('#faq .toc a[href="#' + g.id + '"]'); if (l) l.parentElement.hidden = g.hidden;
+    });
+    let t = 0;
+    termRows.forEach(r => { const ok = !v || norm(r.textContent).includes(v); r.hidden = !ok; if (ok) t++; });
+    const found = v ? secIndex.filter(h => norm(h.text).includes(v)).slice(0, 8) : [];
+    hitList.innerHTML = found.map(h => '<li><a href="#' + h.id + '">' + esc(h.page) + ' › ' + esc(h.title) + '</a></li>').join('');
+    hits.hidden = found.length === 0;
+    empty.hidden = !(v && n === 0 && t === 0 && found.length === 0);
+    status.textContent = v ? '질문 ' + n + '개, 용어 ' + t + '개, 안내 ' + found.length + '곳을 찾았어요.' : '';
+  };
+  q.addEventListener('input', run);
+  $('#faqClear').addEventListener('click', () => { q.value = ''; run(); q.focus(); });
+  $('#homeSearch')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    q.value = $('#homeQ').value;
+    if (location.hash === '#faq') show('#faq', false); else location.hash = '#faq';
+    run();
+    setTimeout(() => q.focus(), 60);
+  });
+  $('#printBtn').addEventListener('click', () => print());
+}
+</script>
+<script>
+(()=>{
+
+const scene=document.getElementById('hx-scene'),hero=document.getElementById('hx'),mon=document.getElementById('hx-mon');
+// 모니터 원근 (사진 좌표 네 모서리)
+const Q=[[826,20],[1806,62],[1768,708],[846,654]];
+function adj(m){return [m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
+function mul(a,b){const c=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){let s=0;for(let k=0;k<3;k++)s+=a[3*i+k]*b[3*k+j];c[3*i+j]=s}return c}
+function mv(m,v){return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}
+function basis(p){const m=[p[0][0],p[1][0],p[2][0],p[0][1],p[1][1],p[2][1],1,1,1];const v=mv(adj(m),[p[3][0],p[3][1],1]);return mul(m,[v[0],0,0,0,v[1],0,0,0,v[2]])}
+let t=mul(basis([Q[0],Q[1],Q[3],Q[2]]),adj(basis([[0,0],[1000,0],[0,660],[1000,660]])));t=t.map(x=>x/t[8]);
+mon.style.transform=`matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`;
+// 사진을 첫 화면에 꽉 채우기 (모니터가 보이도록 가로 62% 기준)
+function fit(){const W=hero.clientWidth,H=hero.clientHeight;let s,x,y;if(W<900){s=Math.max(W/2400,H/1351);x=W*.5-1300*s;y=0}else{s=Math.max(W*(W>1800?.38:.46)/953,(H-60)/1351);x=W*.5-840*s;y=96-22*s}scene.style.transform=`translate(${x}px,${y}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+const S=[
+ {eb:'1~2단계 · 준비',t:'시즌 전에 접속과 문자부터 준비해요',l:'로그인과 IP를 확인하고, 승인까지 약 1주가 걸리는 SMS 발신번호를 가장 먼저 신청해요.'},
+ {eb:'3~8단계 · 발표 전',t:'학생 명단을 올리고 발표 화면을 만들어요',l:'기본데이터를 올린 뒤 합격자발표 설정 STEP1~4로 발표 페이지를 만들고, 미리보기로 점검해요.'},
+ {eb:'9~10단계 · 진행',t:'발표와 등록을 실시간으로 지켜봐요',l:'실시간 통계로 등록 상황을 보고, 환불은 신청, 승인, 완료 순서로 처리해요.'},
+ {eb:'11~12단계 · 마감',t:'차수를 마감하고 충원을 이어 가요',l:'마감처리를 하면 다음 차수가 만들어져요. 되돌리기 어려운 작업이라 먼저 엑셀 저장으로 백업해요.'},
+ {eb:'13단계 · 확인',t:'끝난 데이터를 내려받아 보관해요',l:'데이터 다운로드에서 대교협 제출 자료와 등록금 납입내역 등을 저장해요.'}];
+const base={eb:'합격자통합관리시스템 PIMS',t:'발표부터 충원까지, 한 시즌을 한 흐름으로',l:'처음 맡은 담당자도 운영부에 묻지 않고 한 시즌 순서와 위험한 버튼을 알 수 있게 정리했어요.'};
+const tabs=[...document.querySelectorAll('#hx .tab')],scrs=[...document.querySelectorAll('#hx .scr')];
+const eb=document.getElementById('hx-eb'),ttl=document.getElementById('hx-ttl'),ld=document.getElementById('hx-ld');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=-1,copyTimer;
+function setCopy(c){[eb,ttl,ld].forEach(e=>e.classList.add('out'));clearTimeout(copyTimer);copyTimer=setTimeout(()=>{eb.textContent=c.eb;ttl.textContent=c.t;ld.textContent=c.l;[eb,ttl,ld].forEach(e=>e.classList.remove('out'))},reduce?0:180)}
+function show(i,copy=true){if(i===cur)return;cur=i;tabs.forEach((b,k)=>b.classList.toggle('on',k===i));scrs.forEach((s,k)=>s.classList.toggle('on',k===i));resetScreen(i);if(copy)setCopy(S[i])}
+// 화면 초기 상태
+function resetScreen(i){
+ const s=document.getElementById('hx-smsSt');s.className='p p2';s.textContent='심사 중';
+ document.querySelectorAll('#hx-smsSp .st').forEach((e,k)=>{e.classList.toggle('dn',k<2);e.classList.toggle('on',k===2)});
+ step(0);
+ document.getElementById('hx-kR').textContent='982';document.getElementById('hx-kA').textContent='1,240';document.getElementById('hx-kW').textContent='214';
+ const r3=document.getElementById('hx-r3');r3.className='p p2';r3.textContent='예비';document.getElementById('hx-r2').textContent='미결제';document.getElementById('hx-toast').classList.remove('show');
+ const c1=document.getElementById('hx-c1');c1.className='p p1';c1.textContent='진행 중';document.getElementById('hx-cBtn').className='bt rd';document.getElementById('hx-c1bar').style.width='79%';document.getElementById('hx-c2').classList.remove('show');
+ document.querySelectorAll('#hx [data-ck]').forEach(e=>{e.classList.remove('done');e.closest('.fr').classList.remove('done')});}
+// 구간별 6초 움직임
+const ANIM=[
+ [[2400,()=>{const e=document.querySelectorAll('#hx-smsSp .st');e[2].classList.replace('on','dn');e[3].classList.add('on')}],[3000,()=>{const e=document.getElementById('hx-smsSt');e.className='p pg';e.textContent='승인'}]],
+ [[1200,()=>step(1)],[2600,()=>step(2)],[4000,()=>step(3)]],
+ [[800,()=>count('hx-kR',982,985,1200)],[2200,()=>{document.getElementById('hx-r2').textContent='결제'}],[3200,()=>{const e=document.getElementById('hx-r3');e.className='p p1';e.textContent='합격';count('hx-kA',1240,1241,600);count('hx-kW',214,213,600)}],[4200,()=>document.getElementById('hx-toast').classList.add('show')]],
+ [[1200,()=>{document.getElementById('hx-c1bar').style.width='100%'}],[2000,()=>{document.getElementById('hx-cBtn').className='bt off'}],[2600,()=>{const e=document.getElementById('hx-c1');e.className='p p3';e.textContent='마감'}],[3600,()=>document.getElementById('hx-c2').classList.add('show')]],
+ [[600,()=>ck(0)],[2000,()=>ck(1)],[3400,()=>ck(2)]]];
+function step(n){document.querySelectorAll('#hx-steps .st').forEach((e,k)=>{e.classList.toggle('on',k===n);e.classList.toggle('dn',k<n)})}
+function ck(n){const e=document.querySelectorAll('#hx [data-ck]')[n];const r=e.closest('.fr');r.classList.add('done');setTimeout(()=>e.classList.add('done'),reduce?0:1000)}
+function count(id,a,b,d){const e=document.getElementById(id),t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/d),v=Math.round(a+(b-a)*p);e.textContent=v.toLocaleString('ko-KR');if(p<1)requestAnimationFrame(f)})(t0)}
+
+// 재생: 지금 구간을 6초 움직이고 다음 구간으로. 다시 누르면 멈춤
+const play=document.getElementById('hx-play'),pi=document.getElementById('hx-pi');
+let playing=false,timers=[],raf;
+const DUR=6000;
+function runSeg(){timers.forEach(clearTimeout);timers=[];resetScreen(cur);const bar=tabs[cur].querySelector('i');tabs.forEach(b=>b.querySelector('i').style.width='0');
+ ANIM[cur].forEach(([ms,fn])=>timers.push(setTimeout(fn,ms)));
+ const t0=performance.now();cancelAnimationFrame(raf);(function f(n){const p=Math.min(1,(n-t0)/DUR);bar.style.width=(p*100)+'%';if(p<1&&playing)raf=requestAnimationFrame(f)})(t0);
+ timers.push(setTimeout(()=>{if(!playing)return;show((cur+1)%5);runSeg()},DUR));}
+function setPlay(on){playing=on;play.setAttribute('aria-pressed',on);play.setAttribute('aria-label',on?'화면 움직임 멈춤':'화면 움직임 재생');pi.setAttribute('d',on?'M3 2h3.5v12H3zM9.5 2H13v12H9.5z':'M4 2l10 6-10 6z');
+ if(on){if(cur<0)show(2);runSeg()}else{timers.forEach(clearTimeout);cancelAnimationFrame(raf)}}
+play.addEventListener('click',()=>setPlay(!playing));
+// 올리기(마우스, 키보드 초점): 화면만 바꿈. 누르면 해당 구간 페이지로 이동
+tabs.forEach((b,i)=>{const go=()=>{if(playing)setPlay(false);tabs.forEach(x=>x.querySelector('i').style.width='0');show(i)};b.addEventListener('mouseenter',go);b.addEventListener('focus',go)});
+show(2,false);
+
+// 안내 페이지 연결: 첫 화면일 때만 맞추고, 머리 막대를 투명하게
+const topEl=document.getElementById('top'),startEl=document.getElementById('start');
+function heroState(){const on=startEl.classList.contains('is-on');if(on)fit();else if(playing)setPlay(false);topEl.classList.toggle('on-hero',on&&scrollY<hero.offsetHeight-90)}
+addEventListener('scroll',heroState,{passive:true});addEventListener('hashchange',()=>requestAnimationFrame(heroState));addEventListener('load',heroState);requestAnimationFrame(heroState);
+
+})();
+</script>
+</body>
+</html>

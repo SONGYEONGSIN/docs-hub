@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기본데이터 업로드 파일 쉽게 이해하기 · 영상으로 보기</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Paperlogy";font-style:normal;font-display:swap;font-weight:400;src:local("Paperlogy Regular"),local("Paperlogy-4Regular"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2") format("woff2");}
+@font-face{font-family:"Paperlogy";font-style:normal;font-display:swap;font-weight:600;src:local("Paperlogy SemiBold"),local("Paperlogy-6SemiBold"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2") format("woff2");}
+@font-face{font-family:"Paperlogy";font-style:normal;font-display:swap;font-weight:700;src:local("Paperlogy Bold"),local("Paperlogy-7Bold"),url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2") format("woff2");}
+/* 수시 문서등록시스템 체크리스트 v0.14와 같은 톤: 밝은 회청색 바탕, 흰 반투명 유리 카드, 진행 파란색 하나.
+   글자 크기: 제목 h1 외 본문은 20 / 16 / 14 세 단계. */
+:root{
+  --ground:#eef2f6; --text:#0f172a; --body:#1e293b; --muted:#4f5d73;
+  --glass:rgba(255,255,255,.7); --glass-hi:rgba(255,255,255,.8); --glass-lo:rgba(255,255,255,.55);
+  --edge:rgba(15,23,42,.08); --line:rgba(15,23,42,.08); --well:rgba(15,23,42,.04); --track:rgba(15,23,42,.08);
+  --hue:#1d5fbf; --hue-pale:#e7effa;
+  --warn-ink:#92400e; --warn-bg:rgba(245,158,11,.12); --warn-edge:rgba(217,119,6,.4);
+  --bad-ink:#b42318; --bad-bg:rgba(220,38,38,.08); --bad-edge:rgba(220,38,38,.35);
+  --ok:#1d5fbf;
+  --dark:#201e1b; --dark-line:#403d39; --dark-ink:#f5f3f1; --dark-ink2:#bfbdbb; --dark-raised:#34312e;
+  --primary:#0f172a;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px;
+  --fs-h:20px; --fs-b:16px; --fs-s:14px;
+  --font:"Paperlogy","Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --blur:blur(20px) saturate(140%);
+  /* 예전 이름 호환 */
+  --pink:var(--hue); --yellow:var(--warn-ink); --soft:var(--muted);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--ground);color:var(--body);font:400 var(--fs-b)/1.65 var(--font);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(50% 45% at 6% 0%,rgba(147,197,253,.32),rgba(147,197,253,0) 70%),
+  radial-gradient(45% 40% at 96% 8%,rgba(191,219,254,.38),rgba(191,219,254,0) 70%),
+  radial-gradient(50% 45% at 85% 100%,rgba(203,213,225,.45),rgba(203,213,225,0) 70%),
+  linear-gradient(170deg,#f4f7fb 0%,#eef2f6 55%,#e9eef4 100%)}
+h1,h2,h3{color:var(--text)}
+a{color:inherit}
+::selection{background:rgba(29,95,191,.18)}
+:focus-visible{outline:2px solid var(--hue);outline-offset:3px;border-radius:6px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r-lg);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 2px 8px rgba(15,23,42,.04),inset 0 1px 0 rgba(255,255,255,.9)}
+.bar{position:sticky;top:0;z-index:10;border-bottom:1px solid transparent;transition:background-color .24s var(--ease),border-color .24s var(--ease)}
+.bar.scrolled{background:rgba(255,255,255,.75);border-bottom-color:var(--line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.bar-in{max-width:1248px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0;color:var(--text)}
+.brand .mark{color:var(--hue);flex:none}
+.b-name{font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.b-scope{font-size:var(--fs-s);color:var(--muted);white-space:nowrap}
+.b-scope::before{content:"/";margin:0 10px 0 0;color:rgba(15,23,42,.25)}
+.bar-right{display:flex;align-items:center;gap:8px;flex:none}
+.bar-link{font-size:var(--fs-s);color:var(--muted);text-decoration:none;padding:0 8px;transition:color .16s var(--ease)}
+.bar-link:hover{color:var(--text)}
+.btn{font:600 var(--fs-s)/1 var(--font);height:40px;padding:0 18px;border-radius:var(--r-xl);cursor:pointer;color:var(--text);background:var(--glass-lo);border:1px solid rgba(15,23,42,.12);display:inline-flex;align-items:center;text-decoration:none;transition:background-color .16s var(--ease),color .16s var(--ease),transform .14s var(--ease)}
+.btn:hover{background:#fff}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.primary:hover{background:#1e293b;border-color:#1e293b}
+@media (max-width:720px){.b-scope,.bar-link{display:none}}
+html,body{height:auto}
+body{display:flex;flex-direction:column;overflow-x:hidden}
+.wrap{width:100%;max-width:1248px;margin:0 auto;padding:12px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;flex:1;align-items:start}
+@media (max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}.chapters{display:none}}
+.player{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-xl);background:var(--glass-hi);border:1px solid var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 2px 8px rgba(15,23,42,.04),inset 0 1px 0 rgba(255,255,255,.9)}
+@media (max-width:620px){.stage{aspect-ratio:4/5}}
+.scene{position:absolute;inset:0;padding:clamp(18px,4%,48px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.2%,22px);opacity:0;visibility:hidden;transition:opacity 240ms var(--ease),visibility 0s 240ms}
+.scene.on{opacity:1;visibility:visible;transition:opacity 240ms var(--ease)}
+.scene h2{margin:0;font-size:clamp(22px,3.2vw,36px);line-height:1.25;letter-spacing:-.025em;font-weight:700;max-width:22ch;text-wrap:balance}
+.scene .sub{margin:0;color:var(--muted);font-size:clamp(14px,1.4vw,16px);max-width:52ch}
+.a{opacity:0;transform:translateY(14px)}
+.scene.on .a{animation:rise 520ms var(--ease) forwards;animation-delay:var(--d,0ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.pop{opacity:0}
+.scene.on .pop{animation:pop 420ms var(--ease) forwards;animation-delay:var(--d,0ms)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.tile{background:#fff;border:1px solid var(--edge);border-radius:var(--r-lg);padding:clamp(10px,1.6vw,18px);box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.tile b{display:block;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.02em;color:var(--text);font-weight:700}
+.tile span{color:var(--muted);font-size:clamp(12px,1.2vw,14px)}
+.tile b .sym{color:var(--hue);font-size:inherit}
+.flow{display:flex;align-items:center;gap:clamp(6px,1.2vw,14px);flex-wrap:wrap}
+.arrow{color:#94a3b8;font-size:clamp(16px,2vw,22px)}
+.sheet{display:grid;gap:5px;font-size:clamp(11px,1.15vw,14px)}
+.sheet div{padding:clamp(5px,.8vw,9px) clamp(6px,.9vw,10px);border-radius:var(--r-sm);background:#fff;border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .h{background:var(--well);font-weight:700;color:var(--text)}
+.hl-row{outline:2px solid var(--hue);outline-offset:3px;border-radius:10px}
+.hl-row div{background:var(--hue-pale)}
+.callout{display:inline-block;align-self:flex-start;padding:6px 12px;border-radius:var(--r-sm);background:var(--well);color:var(--body);font-size:clamp(12px,1.2vw,14px);font-weight:600}
+.cells{display:grid;grid-template-columns:repeat(14,1fr);gap:clamp(3px,.5vw,6px);max-width:640px}
+.cells i{aspect-ratio:1;border-radius:5px;background:var(--track);border:1px solid transparent}
+.scene.on .cells i.r{animation:fillr 300ms var(--ease) forwards;animation-delay:var(--d)}
+.scene.on .cells i.c{animation:fillc 300ms var(--ease) forwards;animation-delay:var(--d)}
+@keyframes fillr{to{background:var(--hue)}}
+@keyframes fillc{to{background:#f5b83d}}
+.counts{display:flex;gap:clamp(12px,2.4vw,32px);flex-wrap:wrap}
+.counts b{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;display:block;line-height:1.1;color:var(--text)}
+.counts span{color:var(--muted);font-size:clamp(12px,1.2vw,14px)}
+.st{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:5px;font-size:clamp(12px,1.25vw,15px);max-width:720px}
+.st div{padding:clamp(6px,.9vw,10px);border-radius:var(--r-sm);background:#fff;border:1px solid var(--line);text-align:center}
+.st .h{background:var(--well);font-weight:700;color:var(--text)}
+.st .n{text-align:left;font-weight:700;color:var(--text)}
+.st .one{background:var(--hue-pale);border-color:var(--hue);color:var(--hue);font-weight:700}
+.dup{display:flex;gap:clamp(8px,1.6vw,18px);flex-wrap:wrap;align-items:stretch}
+.card{background:#fff;border:1px solid var(--edge);border-radius:var(--r-lg);padding:clamp(10px,1.6vw,18px) clamp(12px,2vw,22px);min-width:180px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.card .k{color:var(--muted);font-size:clamp(12px,1.2vw,14px)}
+.card .v{font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:-.01em;color:var(--text)}
+.card.bad{border-color:var(--bad-edge);background:var(--bad-bg)}
+.card.bad .v{color:var(--bad-ink)}
+.warn{color:var(--warn-ink);font-weight:700}
+.states{display:flex;gap:clamp(6px,1.2vw,14px);flex-wrap:wrap;align-items:center}
+.state{padding:clamp(8px,1.2vw,14px) clamp(10px,1.6vw,18px);border-radius:var(--r-lg);background:#fff;border:1px solid var(--edge);text-align:center}
+.state b{display:block;font-size:clamp(15px,1.8vw,20px);color:var(--text)}
+.state span{font-size:clamp(12px,1.2vw,14px);color:var(--muted)}
+.pairs{position:relative;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;max-width:620px}
+.pairs .col{display:flex;flex-direction:column;gap:clamp(10px,2vw,22px)}
+.pairs svg{width:100%;height:100%}
+.pairs svg path{stroke:var(--hue);stroke-width:2.5;fill:none;stroke-dasharray:200;stroke-dashoffset:200}
+.scene.on .pairs svg path{animation:draw 700ms var(--ease) forwards;animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.money{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1vw,12px);max-width:760px}
+.money .tile b{font-size:clamp(16px,2vw,22px)}
+.cond3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,16px)}
+@media (max-width:620px){.cond3,.money{grid-template-columns:1fr 1fr}}
+.cond3 .tile ul{margin:6px 0 0;padding-left:1.1em;color:var(--body);font-size:clamp(12px,1.2vw,14px)}
+.cond3 .tile li::marker{color:#94a3b8}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1vw,10px);max-width:680px}
+.checks li{display:flex;gap:12px;align-items:center;font-size:clamp(13px,1.4vw,16px);color:var(--body)}
+.checks .box{flex:none;width:clamp(20px,2vw,24px);height:clamp(20px,2vw,24px);border-radius:7px;border:2px solid rgba(15,23,42,.18);background:#fff;display:grid;place-items:center}
+.checks .box svg{width:70%;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24}
+.scene.on .checks .box{animation:boxon 260ms var(--ease) forwards;animation-delay:var(--d)}
+.scene.on .checks .box svg{animation:draw2 300ms var(--ease) forwards;animation-delay:calc(var(--d) + 120ms)}
+@keyframes boxon{to{background:var(--hue);border-color:var(--hue)}}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.caption{min-height:84px;padding:16px 22px;font-size:var(--fs-h);line-height:1.55;letter-spacing:-.01em;color:var(--text)}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media (max-width:620px){.timeline{order:5;flex-basis:100%}.caption{font-size:var(--fs-b)}}
+.btn.primary{min-width:96px;justify-content:center}
+.timeline{flex:1;display:flex;gap:4px;min-width:160px}
+.seg{flex:1;height:6px;border-radius:999px;background:var(--track);overflow:hidden;border:0;padding:0;cursor:pointer}
+.seg i{display:block;height:100%;width:0;background:var(--hue)}
+.seg.done i{width:100%}
+.switch{display:flex;align-items:center;gap:8px;font-size:var(--fs-s);color:var(--muted);cursor:pointer;user-select:none}
+.switch input{appearance:none;width:40px;height:24px;border-radius:999px;background:rgba(15,23,42,.14);position:relative;cursor:pointer;margin:0;transition:background-color 180ms var(--ease)}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.2);transition:transform 180ms var(--ease)}
+.switch input:checked{background:var(--hue)}
+.switch input:checked::after{transform:translateX(16px)}
+.time{font-size:var(--fs-s);color:var(--muted);min-width:64px;text-align:right}
+.chapters{background:var(--dark);border:1px solid var(--dark);border-radius:var(--r-lg);color:var(--dark-ink);padding:10px 10px 12px;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.chapters h2{font-size:var(--fs-b);margin:12px 10px 8px;color:var(--dark-ink);font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--dark-line)}
+.chapters ol{list-style:none;margin:0;padding:0;counter-reset:ch}
+.chapters li{counter-increment:ch}
+.chapters button{width:100%;text-align:left;background:transparent;border:0;color:var(--dark-ink);font:inherit;font-size:var(--fs-s);padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;display:flex;gap:12px;transition:background-color 160ms var(--ease)}
+.chapters button::before{content:counter(ch);min-width:20px;color:var(--dark-ink2);font-weight:700}
+.chapters button:hover{background:var(--dark-raised)}
+.chapters button[aria-current="true"]{background:var(--dark-raised);font-weight:700}
+.chapters button[aria-current="true"]::before{color:#7fb0ff}
+html.static .a,html.static .pop{opacity:1!important;transform:none!important;animation:none!important}
+html.static .cells i.r{background:var(--hue)}html.static .cells i.c{background:#f5b83d}
+html.static .pairs svg path,html.static .checks .box svg{stroke-dashoffset:0;animation:none!important}
+html.static .checks .box{background:var(--hue);border-color:var(--hue)}
+@media (prefers-reduced-motion:reduce){
+  .a,.pop{opacity:1!important;transform:none!important;animation:none!important}
+  .cells i.r{background:var(--hue)}.cells i.c{background:#f5b83d}
+  .pairs svg path,.checks .box svg{stroke-dashoffset:0;animation:none!important}
+  .checks .box{background:var(--hue);border-color:var(--hue)}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#" aria-label="처음으로"><svg class="mark" viewBox="0 0 28 16" width="28" height="16" aria-hidden="true"><circle cx="5" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 8h9" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="8" r="4.6" fill="currentColor"/></svg><span class="b-name">PIMS 기본데이터</span><span class="b-scope">업로드 파일 쉽게 이해하기</span></a>
+    <div class="bar-right"><a class="btn" href="text.html">글로 보기</a></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="player">
+    <div class="stage" id="stage" aria-live="off">
+
+      <section class="scene" data-title="이 파일은 무엇인가요" data-cap="이 엑셀은 대학이 보내는 학생 명단이에요. 이 한 장으로 합격 발표, 등록금 납부, 환불, 충원 합격까지 시스템이 처리해요.">
+        <h2 class="a">학생 명단 한 장으로<br>발표부터 환불까지</h2>
+        <p class="sub a" style="--d:150ms">시스템 기본데이터 업로드 샘플 ver 2.0</p>
+        <div class="flow">
+          <div class="tile a" style="--d:500ms"><b>발표</b><span>합격 조회</span></div><span class="arrow a" style="--d:650ms">→</span>
+          <div class="tile a" style="--d:800ms"><b>등록</b><span>등록금 납부</span></div><span class="arrow a" style="--d:950ms">→</span>
+          <div class="tile a" style="--d:1100ms"><b>환불</b><span>등록 포기</span></div><span class="arrow a" style="--d:1250ms">→</span>
+          <div class="tile a" style="--d:1400ms"><b>충원</b><span>빈자리 채우기</span></div>
+        </div>
+      </section>
+
+      <section class="scene" data-title="한 줄은 학생 한 명" data-cap="엑셀에서 한 줄은 학생 한 명, 한 칸은 그 학생의 정보 하나예요. 이런 줄이 학생 수만큼 아래로 이어져요.">
+        <h2 class="a">한 줄은 학생 한 명,<br>한 칸은 정보 하나</h2>
+        <div class="sheet" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px">
+          <div class="h a" style="--d:200ms">모집시기명</div><div class="h a" style="--d:260ms">군명</div><div class="h a" style="--d:320ms">수험번호</div><div class="h a" style="--d:380ms">학생이름</div><div class="h a" style="--d:440ms">모집단위명</div>
+        </div>
+        <div class="sheet hl-row a" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px;--d:900ms">
+          <div>정시</div><div>가군</div><div>111000001</div><div>홍길동</div><div>국어국문학과</div>
+        </div>
+        <div class="sheet" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px">
+          <div class="a" style="--d:1500ms">정시</div><div class="a" style="--d:1500ms">가군</div><div class="a" style="--d:1500ms">111000002</div><div class="a" style="--d:1500ms">김진학</div><div class="a" style="--d:1500ms">영어영문학과</div>
+        </div>
+        <span class="callout a" style="--d:2000ms">파란 테두리 한 줄 = 학생 한 명</span>
+      </section>
+
+      <section class="scene" data-title="56칸, 다 채워야 하나요" data-cap="칸은 모두 56개예요. 하지만 항상 채워야 하는 칸은 16개뿐이에요. 충원, 등록, 환불을 쓸 때만 필요한 칸이 8개, 나머지 32개는 선택이에요.">
+        <h2 class="a">56칸 중 꼭 채울 칸은 16개</h2>
+        <div class="cells" id="cells"></div>
+        <div class="counts">
+          <div class="a" style="--d:900ms"><b style="color:var(--pink)">16칸</b><span>항상 필수</span></div>
+          <div class="a" style="--d:1700ms"><b style="color:#b7791f">8칸</b><span>쓰는 기능에 따라 필수</span></div>
+          <div class="a" style="--d:2300ms"><b>32칸</b><span>선택, 없으면 빈칸</span></div>
+        </div>
+      </section>
+
+      <section class="scene" data-title="모집 구분 적기" data-cap="맨 앞에는 모집 구분을 적어요. 모집시기는 정시 1, 수시 2, 편입 3처럼 코드와 이름을 함께 쓰고, 군코드는 0부터 9까지 한 자리 숫자로 적어요.">
+        <h2 class="a">모집 시기와 군은<br>코드와 이름을 같이</h2>
+        <div class="flow">
+          <div class="tile pop" style="--d:300ms"><b>1</b><span>정시</span></div>
+          <div class="tile pop" style="--d:450ms"><b>2</b><span>수시</span></div>
+          <div class="tile pop" style="--d:600ms"><b>3</b><span>편입</span></div>
+          <div class="tile pop" style="--d:750ms"><b>4</b><span>정시추가</span></div>
+        </div>
+        <div class="flow">
+          <div class="tile pop" style="--d:1300ms"><b>0</b><span>수시</span></div>
+          <div class="tile pop" style="--d:1450ms"><b>1</b><span>가군</span></div>
+          <div class="tile pop" style="--d:1600ms"><b>2</b><span>나군</span></div>
+          <div class="tile pop" style="--d:1750ms"><b>3</b><span>다군</span></div>
+          <span class="callout a" style="--d:2200ms">군코드는 한 자리 숫자</span>
+        </div>
+      </section>
+
+      <section class="scene" data-title="수험번호는 이름표" data-cap="수험번호는 학생의 이름표예요. 학생마다 겹치지 않게 적어요. 수험번호를 바꿔서 다시 올리면 기존 학생이 고쳐지지 않고, 같은 학생이 한 명 더 생겨요.">
+        <h2 class="a">수험번호를 바꾸면<br>학생이 한 명 더 생겨요</h2>
+        <div class="dup">
+          <div class="card a" style="--d:400ms"><div class="k">처음 올린 줄</div><div class="v">111000001 홍길동</div></div>
+          <div class="card bad a" style="--d:1600ms"><div class="k">번호를 바꿔 다시 올린 줄</div><div class="v">111000099 홍길동</div></div>
+        </div>
+        <p class="sub a" style="--d:2400ms"><span class="warn">결과:</span> 홍길동이 두 명. 수험번호·이름·주민번호·모집단위는 처음부터 정확히.</p>
+      </section>
+
+      <section class="scene" data-title="학생 상태 적기" data-cap="학생 상태는 0과 1로 적어요. 합격은 합격여부 1, 불합격은 사정제외여부 1. 예비합격은 둘 다 0이고, 예비순위를 1 이상으로 적어요.">
+        <h2 class="a">합격·예비·불합격은<br>0과 1의 조합</h2>
+        <div class="st">
+          <div class="h a" style="--d:200ms">상태</div><div class="h a" style="--d:200ms">합격여부</div><div class="h a" style="--d:200ms">사정제외여부</div><div class="h a" style="--d:200ms">예비순위</div>
+          <div class="n a" style="--d:700ms">합격</div><div class="one a" style="--d:800ms">1</div><div class="a" style="--d:800ms">0</div><div class="a" style="--d:800ms">빈칸</div>
+          <div class="n a" style="--d:1400ms">예비합격</div><div class="a" style="--d:1500ms">0</div><div class="a" style="--d:1500ms">0</div><div class="one a" style="--d:1500ms">1 이상</div>
+          <div class="n a" style="--d:2100ms">불합격</div><div class="a" style="--d:2200ms">0</div><div class="one a" style="--d:2200ms">1</div><div class="a" style="--d:2200ms">빈칸</div>
+          <div class="n a" style="--d:2800ms">충원등록포기</div><div class="a" style="--d:2900ms">0</div><div class="one a" style="--d:2900ms">1</div><div class="a" style="--d:2900ms">빈칸</div>
+        </div>
+      </section>
+
+      <section class="scene" data-title="처음엔 등록·환불 0" data-cap="처음 올릴 때는 등록여부와 환불여부를 모두 0으로 적어요. 발표가 끝나면 결제와 환불은 시스템이 알아서 바꿔요.">
+        <h2 class="a">처음 올릴 때는<br>등록·환불 모두 0</h2>
+        <div class="states">
+          <div class="state a" style="--d:400ms"><b>미결제</b><span>등록 0 · 환불 0</span></div><span class="arrow a" style="--d:1100ms">→</span>
+          <div class="state a" style="--d:1300ms"><b>결제</b><span>등록 1 · 환불 0</span></div><span class="arrow a" style="--d:1900ms">→</span>
+          <div class="state a" style="--d:2100ms"><b>환불</b><span>등록 1 · 환불 1</span></div>
+        </div>
+        <span class="callout a" style="--d:2700ms">결제·환불 이후는 시스템이 자동으로 바꿔요</span>
+      </section>
+
+      <section class="scene" data-title="코드와 이름은 짝" data-cap="캠퍼스, 상위모집단위, 전공은 코드와 이름을 짝으로 적어요. 이름을 적었다면 코드도 꼭 적고, 코드 하나에는 이름 하나만 연결해요.">
+        <h2 class="a">코드와 이름은 한 쌍으로</h2>
+        <div class="pairs">
+          <div class="col"><div class="tile a" style="--d:300ms"><b>01</b></div><div class="tile a" style="--d:450ms"><b>02</b></div></div>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 25 C50 25 50 25 98 25" style="--d:900ms"/><path d="M2 75 C50 75 50 75 98 75" style="--d:1300ms"/></svg>
+          <div class="col"><div class="tile a" style="--d:1100ms"><b>서울캠퍼스</b></div><div class="tile a" style="--d:1500ms"><b>부산캠퍼스</b></div></div>
+        </div>
+        <span class="callout a" style="--d:2100ms">이름만 있고 코드가 비면 안 돼요</span>
+      </section>
+
+      <section class="scene" data-title="등록금 항목 적기" data-cap="등록금 항목은 칸 제목 뒤 기호로 구분해요. 꼭 내야 하는 금액은 별표, 장학금은 샵, 예치금은 달러 표시. 금액은 350만원이면 3500000처럼 숫자만 적어요.">
+        <h2 class="a">등록금 항목은<br>이름 뒤 기호로 구분</h2>
+        <div class="money">
+          <div class="tile pop" style="--d:400ms"><b>입학금<span class="sym">*</span></b><span>꼭 내는 금액</span></div>
+          <div class="tile pop" style="--d:700ms"><b>등록금<span class="sym">*</span></b><span>꼭 내는 금액</span></div>
+          <div class="tile pop" style="--d:1100ms"><b>성적장학금<span class="sym">#</span></b><span>장학금</span></div>
+          <div class="tile pop" style="--d:1500ms"><b>수시예치금<span class="sym">$</span></b><span>예치금</span></div>
+        </div>
+        <span class="callout a" style="--d:2200ms">금액은 숫자만: 350만원 → 3500000</span>
+      </section>
+
+      <section class="scene" data-title="기능별로 더 필요한 칸" data-cap="쓰는 기능에 따라 더 채울 칸이 있어요. 충원을 하면 모집단위석차와 예비순위, 등록을 받으면 가상계좌, 환불을 하면 환불 계좌 정보가 필요해요.">
+        <h2 class="a">쓰는 기능에 따라<br>더 채울 칸</h2>
+        <div class="cond3">
+          <div class="tile a" style="--d:400ms"><b>충원</b><ul><li>모집단위석차</li><li>예비순위</li></ul></div>
+          <div class="tile a" style="--d:1000ms"><b>등록</b><ul><li>가상계좌 은행코드</li><li>가상계좌 번호</li></ul></div>
+          <div class="tile a" style="--d:1600ms"><b>환불</b><ul><li>환불 은행코드·이름</li><li>계좌번호·예금주</li></ul></div>
+        </div>
+      </section>
+
+      <section class="scene" data-title="올리기 전 확인" data-cap="올리기 전에 마지막으로 확인해요. 필수 16칸, 수험번호, 상태 조합, 처음 올릴 땐 0, 코드와 이름 짝, 하이픈까지. 이것만 지키면 돼요.">
+        <h2 class="a">올리기 전 확인</h2>
+        <ul class="checks">
+          <li class="a" style="--d:200ms"><span class="box" style="--d:600ms"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>필수 16칸이 모든 줄에 있나요</li>
+          <li class="a" style="--d:300ms"><span class="box" style="--d:1100ms"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>수험번호가 겹치지 않고, 지난번과 같나요</li>
+          <li class="a" style="--d:400ms"><span class="box" style="--d:1600ms"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>합격·예비·불합격 조합이 맞나요</li>
+          <li class="a" style="--d:500ms"><span class="box" style="--d:2100ms"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>처음이라면 등록·환불이 모두 0인가요</li>
+          <li class="a" style="--d:600ms"><span class="box" style="--d:2600ms"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>코드와 이름이 짝인가요</li>
+          <li class="a" style="--d:700ms"><span class="box" style="--d:3100ms"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>주민번호·전화번호에 하이픈이 있나요</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="caption glass" id="caption" aria-live="polite"></div>
+
+    <div class="controls">
+      <button class="btn" id="prev" aria-label="이전 장면">이전</button>
+      <button class="btn primary" id="play">재생</button>
+      <button class="btn" id="next" aria-label="다음 장면">다음</button>
+      <div class="timeline" id="timeline"></div>
+      <span class="time" id="time"></span>
+      <label class="switch"><input type="checkbox" id="voice">음성</label>
+    </div>
+  </div>
+
+  <aside class="chapters glass">
+    <h2>장면</h2>
+    <ol id="chapters"></ol>
+  </aside>
+</div>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+const cap=document.getElementById('caption'),playBtn=document.getElementById('play'),
+      tl=document.getElementById('timeline'),chap=document.getElementById('chapters'),
+      timeEl=document.getElementById('time'),voice=document.getElementById('voice');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 56 cells: 16 required, 8 conditional, 32 optional (in column order)
+const req=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,19,20]),cond=new Set([21,22,25,26,27,28,29,30]);
+document.getElementById('cells').innerHTML=Array.from({length:56},(_,i)=>{const n=i+1;
+  const c=req.has(n)?'r':cond.has(n)?'c':'';const d=req.has(n)?300+i*25:cond.has(n)?1300+i*12:0;
+  return `<i class="${c}" style="--d:${d}ms"></i>`}).join('');
+
+const dur=scenes.map(s=>Math.max(7000,s.dataset.cap.length*120));
+let idx=0,playing=false,t0=0,elapsed=0,raf=0,speaking=false;
+
+scenes.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='seg';b.setAttribute('aria-label',`${i+1}번째 장면으로`);b.innerHTML='<i></i>';b.onclick=()=>go(i);tl.appendChild(b);
+  const li=document.createElement('li');li.innerHTML=`<button>${s.dataset.title}</button>`;li.firstChild.onclick=()=>go(i);chap.appendChild(li);
+});
+const segs=[...tl.children],chs=[...chap.querySelectorAll('button')];
+
+function show(i){
+  scenes.forEach((s,k)=>{s.classList.remove('on');});
+  void scenes[i].offsetWidth; scenes[i].classList.add('on');
+  cap.textContent=scenes[i].dataset.cap;
+  segs.forEach((g,k)=>{g.classList.toggle('done',k<i);g.firstChild.style.width=k<i?'100%':'0'});
+  chs.forEach((c,k)=>c.setAttribute('aria-current',k===i));
+  timeEl.textContent=`${i+1} / ${scenes.length}`;
+}
+function speak(){
+  if(!voice.checked||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(scenes[idx].dataset.cap);u.lang='ko-KR';u.rate=1.02;
+  const ko=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ko'));if(ko)u.voice=ko;
+  speaking=true;u.onend=()=>{speaking=false};speechSynthesis.speak(u);
+}
+function go(i){
+  idx=Math.max(0,Math.min(scenes.length-1,i));elapsed=0;t0=performance.now();show(idx);
+  if(playing)speak();
+}
+function tick(now){
+  if(!playing)return;
+  const d=dur[idx];elapsed=now-t0;
+  segs[idx].firstChild.style.width=Math.min(100,elapsed/d*100)+'%';
+  if(elapsed>=d && !speaking){
+    if(idx<scenes.length-1){go(idx+1)}else{pause();segs[idx].classList.add('done');playBtn.textContent='다시 보기';}
+  }
+  raf=requestAnimationFrame(tick);
+}
+function play(){
+  if(playBtn.textContent==='다시 보기'){go(0)}
+  playing=true;playBtn.textContent='일시정지';t0=performance.now()-elapsed;speak();raf=requestAnimationFrame(tick);
+}
+function pause(){playing=false;playBtn.textContent='재생';cancelAnimationFrame(raf);if('speechSynthesis' in window)speechSynthesis.cancel();speaking=false}
+playBtn.onclick=()=>playing?pause():play();
+document.getElementById('prev').onclick=()=>go(idx-1);
+document.getElementById('next').onclick=()=>go(idx+1);
+voice.onchange=()=>{if(voice.checked&&playing)speak();else if('speechSynthesis' in window){speechSynthesis.cancel();speaking=false}};
+addEventListener('keydown',e=>{
+  if(e.target.closest('button,input'))return;
+  if(e.key===' '){e.preventDefault();playing?pause():play()}
+  if(e.key==='ArrowRight')go(idx+1);
+  if(e.key==='ArrowLeft')go(idx-1);
+});
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+const qs=new URLSearchParams(location.search);
+if(qs.has('static'))document.documentElement.classList.add('static');
+idx=Math.min(scenes.length-1,Math.max(0,(+qs.get('scene')||1)-1));show(idx);
+if(!reduce&&!qs.has('static'))play();
+</script>
+</body>
+</html>
